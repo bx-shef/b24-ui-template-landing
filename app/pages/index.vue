@@ -1,50 +1,133 @@
 <script setup lang="ts">
 const benefits = [
-  { title: 'Общая картина', description: 'Вся команда видит текущие задачи и договорённости.' },
-  { title: 'Быстрый старт', description: 'Первый сценарий работает на локальных данных.' },
-  { title: 'Согласованный интерфейс', description: 'Формы и навигация используют Bitrix24 UI.' }
+  { title: 'Замер', description: 'Мастер фиксирует размеры, розетки и положение выводов.' },
+  { title: 'Проект', description: 'Дизайнер согласует эскиз, материалы и смету.' },
+  { title: 'Монтаж', description: 'Бригада собирает кухню и передаёт акт приёмки.' }
 ]
+const title = 'Кухни на заказ в Минске · Форма дерева'
+const description =
+  'Замер, проект и монтаж кухни в Минске. Посмотрите угловую кухню «Линия» и выберите работы для своего помещения.'
+useSeoMeta({
+  title,
+  description,
+  ogTitle: title,
+  ogDescription: description,
+  ogImageAlt: 'Проект кухни «Линия» в дубовом шпоне'
+})
+useHead({
+  script: [
+    {
+      type: 'application/ld+json',
+      textContent: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        name: title,
+        description,
+        url: 'https://landing.templates.bx-shef.by/',
+        about: { '@type': 'Service', name: 'Демонстрационный проект кухни', areaServed: 'Минск' }
+      })
+    }
+  ]
+})
 const email = ref('')
 const sent = ref(false)
+function submitRequest() {
+  if (sent.value) return
+  sent.value = true
+  trackAction('demo_measure_request')
+}
 </script>
 
 <template>
-  <B24Container class="grid gap-10 py-8 text-(--ui-color-base-0)">
-    <B24PageSection title="Рабочее пространство команды" description="Планируйте работу и сохраняйте договорённости в одном месте.">
-      <B24Button to="#request" label="Запросить демо" />
-    </B24PageSection>
-    <section aria-labelledby="benefits" class="grid gap-4">
-      <h2 id="benefits" class="text-2xl font-bold">
-        Преимущества
-      </h2>
+  <main>
+    <B24PageHero
+      class="studio-hero"
+      orientation="horizontal"
+      headline="Столярная студия · Минск"
+      title="Кухня по вашим размерам"
+      :b24ui="{
+        container: 'py-10 sm:py-16 lg:py-20 gap-8 lg:gap-12',
+        title: 'text-5xl sm:text-7xl tracking-tight',
+        description: 'max-w-xl'
+      }"
+      description="Сначала мастер снимет размеры и отметит выводы воды. По ним дизайнер подготовит план мебели и смету, которые вы согласуете до сборки."
+      :links="[
+        { to: '#request', label: 'Запросить замер', color: 'air-primary' },
+        { to: '#benefits', label: 'Этапы заказа', color: 'air-secondary' }
+      ]"
+    >
+      <figure class="project-figure">
+        <img
+          class="w-full"
+          src="/kitchen.webp"
+          width="1440"
+          height="810"
+          alt="Угловая кухня со шпонированными фасадами и каменной столешницей"
+        >
+        <figcaption>
+          <strong>Проект «Линия»</strong><span>Шпон дуба · угловая кухня 3,2 × 2,1 м</span>
+        </figcaption>
+      </figure>
+    </B24PageHero>
+    <B24PageSection
+      id="project"
+      tabindex="-1"
+      title="Проект кухни · Линия"
+      description="Три решения, которые мастер и заказчик зафиксировали до запуска в производство."
+    >
       <B24PageGrid>
-        <B24PageCard v-for="benefit in benefits" :key="benefit.title" v-bind="benefit" />
+        <B24PageCard
+          title="Угловая планировка"
+          description="Мойка и варочная панель размещены на соседних стенах. Угол оставляет свободное место для подготовки продуктов."
+        />
+        <B24PageCard
+          title="Шпон дуба"
+          description="Фасады согласованы по образцу при освещении кухни. Рабочая поверхность — каменная столешница."
+        />
+        <B24PageCard
+          title="3,2 × 2,1 м"
+          description="После чистовой отделки мастер сверяет длину стен, положение розеток и выводов воды."
+        />
       </B24PageGrid>
-    </section>
-    <B24Card id="request">
-      <h2 class="mb-3 text-xl font-bold">
-        Запросить демо
-      </h2>
-      <form class="grid justify-items-start gap-3" @submit.prevent="sent = true">
-        <label class="grid gap-1">
-          Рабочий email
-          <B24Input v-model="email" type="email" required @update:model-value="sent = false" />
-        </label>
-        <B24Button type="submit" label="Отправить заявку" />
-        <p v-if="sent" role="status">
-          Заявка подтверждена в демонстрационном режиме.
-        </p>
-      </form>
-    </B24Card>
-    <section aria-labelledby="partners">
-      <h2 id="partners" class="text-xl font-bold">
-        Команды в демо
-      </h2>
-      <ul class="mt-3 flex flex-wrap gap-3">
-        <li v-for="team in ['Север', 'Вектор', 'Орбита']" :key="team" class="rounded border px-4 py-2 font-bold">
-          {{ team }}
+    </B24PageSection>
+    <B24PageSection
+      id="benefits"
+      class="studio-band"
+      headline="От замера до приёмки"
+      title="Этапы заказа"
+      orientation="horizontal"
+    >
+      <ol class="process-list">
+        <li v-for="(benefit, index) in benefits" :key="benefit.title">
+          <span aria-hidden="true">{{ index + 1 }}</span>
+          <div>
+            <h3>{{ benefit.title }}</h3>
+            <p>{{ benefit.description }}</p>
+          </div>
         </li>
-      </ul>
-    </section>
-  </B24Container>
+      </ol>
+    </B24PageSection>
+    <B24PageCTA
+      id="request"
+      tabindex="-1"
+      title="Заявка на замер"
+      description="Оставьте тестовый адрес, чтобы проверить оформление заявки."
+      ><template #body>
+        <form class="grid justify-items-start gap-3" @submit.prevent="submitRequest">
+          <label class="grid gap-1">
+            Email для подтверждения (демо)
+            <B24Input
+              v-model="email"
+              type="email"
+              required
+              @focus.once="trackAction('form_start')"
+              @update:model-value="sent = false"
+            />
+          </label>
+          <B24Button type="submit" color="air-primary" label="Отправить заявку" />
+          <p v-if="sent" role="status">Демо-заявка на замер принята локально. Письмо не отправляется.</p>
+        </form>
+      </template></B24PageCTA
+    >
+  </main>
 </template>
