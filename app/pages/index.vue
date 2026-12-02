@@ -1,17 +1,10 @@
 <script setup lang="ts">
 import { Motion } from 'motion-v'
 import { useClipboard, usePreferredReducedMotion } from '@vueuse/core'
-import CalendarIcon from '@bitrix24/b24icons-vue/outline/CalendarIcon'
-import KanbanIcon from '@bitrix24/b24icons-vue/outline/KanbanIcon'
-import BoxIcon from '@bitrix24/b24icons-vue/outline/BoxIcon'
-import CheckListIcon from '@bitrix24/b24icons-vue/outline/CheckListIcon'
-import DeliveryIcon from '@bitrix24/b24icons-vue/outline/DeliveryIcon'
-import CheckMIcon from '@bitrix24/b24icons-vue/outline/CheckMIcon'
-import CopyIcon from '@bitrix24/b24icons-vue/outline/CopyIcon'
 import page from '../../content/index.json'
 
-const featureIcons = { calendar: CalendarIcon, plan: KanbanIcon, box: BoxIcon, document: CheckListIcon, delivery: DeliveryIcon, check: CheckMIcon }
-const logoIcons = [KanbanIcon, CalendarIcon, CheckListIcon, BoxIcon, DeliveryIcon]
+const featureIcons = { calendar: 'i-bx24-outline-calendar', plan: 'i-bx24-outline-kanban', box: 'i-bx24-outline-box', document: 'i-bx24-outline-check-list', delivery: 'i-bx24-outline-delivery', check: 'i-bx24-outline-check-m' }
+const logoIcons = ['i-bx24-outline-kanban', 'i-bx24-outline-calendar', 'i-bx24-outline-check-list', 'i-bx24-outline-box', 'i-bx24-outline-delivery']
 const reducedMotion = usePreferredReducedMotion()
 const { title, description } = page.seo
 
@@ -77,7 +70,7 @@ const { copy, copied } = useClipboard()
       }"
     >
       <template #top>
-        <Motion v-bind="staggerMotion(0)">
+        <Motion class="landing-motion" v-bind="staggerMotion(0)">
           <HeroShaders v-if="reducedMotion !== 'reduce'" class="pointer-events-none absolute top-0 inset-x-0 opacity-15 h-full" />
         </Motion>
 
@@ -85,7 +78,7 @@ const { copy, copied } = useClipboard()
       </template>
 
       <template #headline>
-        <Motion v-bind="enterMotion(0.2)">
+        <Motion class="landing-motion" v-bind="enterMotion(0.2)">
           <B24Badge
             color="air-secondary"
             :label="page.hero.headline"
@@ -107,7 +100,7 @@ const { copy, copied } = useClipboard()
         <Motion
           as="span"
           v-bind="enterMotion(0.35)"
-          class="inline-block"
+          class="landing-motion inline-block"
         >
           {{ heroTitle.primary }}
           <br v-if="heroTitle.secondary">
@@ -128,7 +121,7 @@ const { copy, copied } = useClipboard()
         <Motion
           as="span"
           v-bind="enterMotion(0.5)"
-          class="inline-block"
+          class="landing-motion inline-block"
         >
           {{ page.description }}
         </Motion>
@@ -136,7 +129,7 @@ const { copy, copied } = useClipboard()
 
       <template #links>
         <Motion
-          class="flex flex-wrap justify-center gap-3 sm:gap-6"
+          class="landing-motion flex flex-wrap justify-center gap-3 sm:gap-6"
           v-bind="enterMotion(0.65)"
         >
           <B24Button
@@ -151,24 +144,27 @@ const { copy, copied } = useClipboard()
 
       <Motion
         v-bind="enterMotion(0.85)"
-        class="max-w-2xl mx-auto w-full text-left"
+        class="landing-motion max-w-2xl mx-auto w-full text-left"
       >
         <HeroTerminal :lines="page.terminal.lines" />
       </Motion>
 
       <Motion
-        class="max-w-lg mx-auto w-full"
+        class="landing-motion max-w-lg mx-auto w-full"
         v-bind="scrollMotion(0.95)"
       >
-        <div class="text-center">
-          <p class="font-mono uppercase text-xs tracking-[0.12em] text-description">{{ page.logos.title }}</p>
-          <ul class="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2">
-            <li v-for="(label, index) in page.logos.items" :key="label" class="flex items-center gap-1.5 text-sm text-description">
-              <component :is="logoIcons[index]" class="size-5" aria-hidden="true" />
-              {{ label }}
-            </li>
-          </ul>
-        </div>
+        <B24PageLogos
+          :title="page.logos.title"
+          :b24ui="{
+            title: 'font-mono uppercase text-xs tracking-[0.12em] text-description',
+            logos: 'flex flex-wrap justify-center gap-x-6 gap-y-2'
+          }"
+        >
+          <span v-for="(label, index) in page.logos.items" :key="label" class="flex items-center gap-1.5 text-sm text-description">
+            <B24Icon :name="logoIcons[index]!" class="size-5" aria-hidden="true" />
+            {{ label }}
+          </span>
+        </B24PageLogos>
       </Motion>
     </B24PageHero>
 
@@ -187,7 +183,7 @@ const { copy, copied } = useClipboard()
         <Motion
           as="span"
           v-bind="scrollMotion()"
-          class="inline-block"
+          class="landing-motion inline-block"
         >
           {{ page.features.headline }}
         </Motion>
@@ -197,7 +193,7 @@ const { copy, copied } = useClipboard()
         <Motion
           as="span"
           v-bind="scrollMotion(0.1)"
-          class="inline-block"
+          class="landing-motion inline-block"
         >
           {{ page.features.title }}
         </Motion>
@@ -207,7 +203,7 @@ const { copy, copied } = useClipboard()
         <Motion
           as="span"
           v-bind="scrollMotion(0.2)"
-          class="inline-block"
+          class="landing-motion inline-block"
         >
           {{ page.features.description }}
         </Motion>
@@ -215,7 +211,7 @@ const { copy, copied } = useClipboard()
 
       <div class="rounded-2xl border border-(--ui-color-divider-default) bg-(--ui-color-bg-content-primary) overflow-hidden">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px">
-          <Motion
+          <Motion class="landing-motion"
             v-for="(feature, index) in page.features.items"
             :key="feature.title"
             v-bind="staggerMotion(index)"
@@ -252,7 +248,7 @@ const { copy, copied } = useClipboard()
         <Motion
           as="span"
           v-bind="scrollMotion()"
-          class="inline-block"
+          class="landing-motion inline-block"
         >
           {{ page.metrics.headline }}
         </Motion>
@@ -262,7 +258,7 @@ const { copy, copied } = useClipboard()
         <Motion
           as="span"
           v-bind="scrollMotion(0.1)"
-          class="inline-block"
+          class="landing-motion inline-block"
         >
           {{ page.metrics.title }}
         </Motion>
@@ -272,7 +268,7 @@ const { copy, copied } = useClipboard()
         <Motion
           as="span"
           v-bind="scrollMotion(0.2)"
-          class="inline-block"
+          class="landing-motion inline-block"
         >
           {{ page.metrics.description }}
         </Motion>
@@ -280,7 +276,7 @@ const { copy, copied } = useClipboard()
 
       <div class="rounded-2xl border border-(--ui-color-divider-default) bg-(--ui-color-bg-content-primary) overflow-hidden">
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-px">
-          <Motion
+          <Motion class="landing-motion"
             v-for="(metric, index) in page.metrics.items"
             :key="metric.label"
             v-bind="staggerMotion(index)"
@@ -319,7 +315,7 @@ const { copy, copied } = useClipboard()
         <Motion
           as="span"
           v-bind="scrollMotion()"
-          class="inline-block"
+          class="landing-motion inline-block"
         >
           {{ page.cta.title }}
         </Motion>
@@ -329,7 +325,7 @@ const { copy, copied } = useClipboard()
         <Motion
           as="span"
           v-bind="scrollMotion(0.1)"
-          class="inline-block"
+          class="landing-motion inline-block"
         >
           {{ page.cta.description }}
         </Motion>
@@ -337,7 +333,7 @@ const { copy, copied } = useClipboard()
 
       <template #links>
         <Motion
-          class="flex flex-col items-center justify-center gap-6"
+          class="landing-motion flex flex-col items-center justify-center gap-6"
           v-bind="scrollMotion(0.2)"
         >
           <B24Button
@@ -350,14 +346,16 @@ const { copy, copied } = useClipboard()
 
           <B24Button
             :label="page.cta.command"
-            :trailing-icon="copied ? CheckMIcon : CopyIcon"
             color="air-secondary"
             :aria-label="copied ? 'Скопировано' : 'Скопировать спецификацию'"
             class="font-mono font-light text-label gap-4"
             size="xl"
-            :b24ui="{ trailingIcon: 'size-5' }"
             @click="copy(page.cta.command)"
-          />
+          >
+            <template #trailing>
+              <B24Icon :name="copied ? 'i-bx24-outline-check-m' : 'i-bx24-outline-copy'" class="size-5" aria-hidden="true" />
+            </template>
+          </B24Button>
         </Motion>
       </template>
     </B24PageCTA>

@@ -143,6 +143,11 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  /* Motion's server-rendered initial frame must also be readable before hydration. */
+  .landing-motion {
+    opacity: 1 !important;
+    transform: none !important;
+  }
   .landing-page .animate-shimmer, .landing-page .animate-pulse { animation: none; }
 }
 .landing-page [id] { scroll-margin-top: 5rem; }

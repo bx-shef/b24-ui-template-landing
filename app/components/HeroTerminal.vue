@@ -44,7 +44,7 @@ function lineMotion(index: number) {
     </div>
 
     <div class="min-h-[200px] p-5 font-mono text-[13px] leading-[1.8] sm:p-6">
-      <Motion
+      <Motion class="landing-motion"
         v-for="(line, lineIndex) in lines"
         :key="lineIndex"
         v-bind="lineMotion(lineIndex)"
