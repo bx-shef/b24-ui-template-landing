@@ -1,0 +1,69 @@
+const assert = require('node:assert/strict')
+const { chromium } = require('playwright')
+const base = process.env.TEST_BASE_URL || 'http://127.0.0.1:4173'
+
+async function verify(browser, width, colorScheme) {
+  const context = await browser.newContext({
+    viewport: { width, height: width === 390 ? 844 : 900 },
+    colorScheme,
+    permissions: ['clipboard-read', 'clipboard-write']
+  })
+  try {
+    const page = await context.newPage()
+    const errors = []
+    page.on('pageerror', error => errors.push(error.message))
+    async function visit(path) {
+      const response = await page.goto(base + path)
+      assert.equal(response.status(), 200, path)
+      await page.waitForFunction(() => {
+        const app = document.querySelector('#__nuxt')?.__vue_app__
+        return app && !app.config.globalProperties.$nuxt?.isHydrating
+      })
+    }
+    await visit('/')
+    assert.equal(await page.locator('html').getAttribute('lang'), 'ru')
+    assert.match(await page.title(), /Пульс/)
+    assert.match(await page.locator('h1').innerText(), /Сигналы системы/)
+    const theme = page.getByRole('button', { name: /Переключить на (?:тёмную|светлую) тему/ }).first()
+    if (await page.locator('html').evaluate(el => el.classList.contains('dark')) !== (colorScheme === 'dark')) {
+      await theme.focus()
+      await page.keyboard.press('Enter')
+    }
+    await page.waitForFunction(value => document.documentElement.classList.contains(value), colorScheme)
+    await page.getByRole('link', { name: 'Открыть демо', exact: true }).click()
+    await page.waitForURL('**/#features')
+    assert.equal(await page.locator('#features [data-slot=title]').count(), 7)
+    await page.getByRole('button', { name: 'Скопировать команду' }).click()
+    await page.getByRole('button', { name: 'Скопировано' }).waitFor()
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'git clone https://github.com/bx-shef/b24-ui-template-landing.git')
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
+    await page.keyboard.press('Tab')
+    assert.ok(await page.evaluate(() => document.activeElement !== document.body))
+    await page.getByRole('button', { name: 'Шаблоны', exact: true }).click()
+    assert.equal(await page.getByRole('menuitem').count(), 11)
+    await page.keyboard.press('Escape')
+    await visit('/offers?segment=existing#conditions')
+    assert.equal(await page.getByRole('tab', { name: 'Уже заказывали' }).getAttribute('aria-selected'), 'true')
+    await page.getByRole('link', { name: 'Выбрать «Полный монтаж»' }).click()
+    await page.getByRole('textbox').fill('demo@example.org')
+    await page.getByRole('button', { name: 'Отправить заявку' }).click()
+    await page.getByRole('status').filter({ hasText: 'Полный монтаж' }).waitFor()
+    assert.deepEqual(errors, [])
+    console.log('PASS', width, colorScheme)
+  } finally {
+    await context.close()
+  }
+}
+
+async function run() {
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
+  try {
+    for (const width of [390, 1440]) {
+      for (const theme of ['light', 'dark']) await verify(browser, width, theme)
+    }
+  } finally {
+    await browser.close()
+  }
+}
+
+run().catch(error => { console.error(error); process.exitCode = 1 })

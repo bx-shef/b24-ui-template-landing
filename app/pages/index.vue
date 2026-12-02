@@ -1,133 +1,362 @@
 <script setup lang="ts">
-const benefits = [
-  { title: 'Замер', description: 'Мастер фиксирует размеры, розетки и положение выводов.' },
-  { title: 'Проект', description: 'Дизайнер согласует эскиз, материалы и смету.' },
-  { title: 'Монтаж', description: 'Бригада собирает кухню и передаёт акт приёмки.' }
-]
-const title = 'Кухни на заказ в Минске · Форма дерева'
-const description =
-  'Замер, проект и монтаж кухни в Минске. Посмотрите угловую кухню «Линия» и выберите работы для своего помещения.'
+import { Motion } from 'motion-v'
+import { useClipboard, usePreferredReducedMotion } from '@vueuse/core'
+import page from '../../content/index.json'
+
+const featureIcons = { calendar: 'i-bx24-outline-calendar', plan: 'i-bx24-outline-kanban', box: 'i-bx24-outline-box', document: 'i-bx24-outline-check-list', delivery: 'i-bx24-outline-delivery', check: 'i-bx24-outline-check-m' }
+const logoIcons = ['i-bx24-outline-kanban', 'i-bx24-outline-calendar', 'i-bx24-outline-check-list', 'i-bx24-outline-box', 'i-bx24-outline-delivery']
+const reducedMotion = usePreferredReducedMotion()
+const { title, description } = page.seo
+
 useSeoMeta({
   title,
-  description,
   ogTitle: title,
-  ogDescription: description,
-  ogImageAlt: 'Проект кухни «Линия» в дубовом шпоне'
+  description,
+  ogDescription: description
 })
-useHead({
-  script: [
-    {
-      type: 'application/ld+json',
-      textContent: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'WebPage',
-        name: title,
-        description,
-        url: 'https://landing.templates.bx-shef.by/',
-        about: { '@type': 'Service', name: 'Демонстрационный проект кухни', areaServed: 'Минск' }
-      })
-    }
-  ]
+
+const heroTitle = computed(() => {
+  const [primary = '', ...secondaryParts] = page.title.split('\n')
+
+  return {
+    primary,
+    secondary: secondaryParts.join(' ').trim()
+  }
 })
-const email = ref('')
-const sent = ref(false)
-function submitRequest() {
-  if (sent.value) return
-  sent.value = true
-  trackAction('demo_measure_request')
+
+function enterMotion(delay: number = 0) {
+  if (reducedMotion.value === 'reduce') return {}
+  return {
+    initial: { opacity: 0, y: 16 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.6, delay }
+  }
 }
+
+function scrollMotion(delay: number = 0) {
+  if (reducedMotion.value === 'reduce') return {}
+  return {
+    initial: { opacity: 0, y: 16 },
+    whileInView: { opacity: 1, y: 0 },
+    inViewOptions: { once: true, amount: 1 },
+    transition: { duration: 0.6, delay }
+  }
+}
+
+function staggerMotion(index: number = 0) {
+  if (reducedMotion.value === 'reduce') return {}
+  return {
+    initial: { opacity: 0 },
+    whileInView: { opacity: 1 },
+    inViewOptions: { once: true, amount: 1 },
+    transition: { duration: 0.6, delay: index * 0.08 }
+  }
+}
+
+const { copy, copied } = useClipboard()
 </script>
 
 <template>
-  <main>
+  <div class="landing-page">
+    <!-- Hero -->
     <B24PageHero
-      class="studio-hero"
-      orientation="horizontal"
-      headline="Столярная студия · Минск"
-      title="Кухня по вашим размерам"
       :b24ui="{
-        container: 'py-10 sm:py-16 lg:py-20 gap-8 lg:gap-12',
-        title: 'text-5xl sm:text-7xl tracking-tight',
-        description: 'max-w-xl'
+        root: 'pb-24 sm:pb-32',
+        container: 'relative z-10 lg:py-32',
+        wrapper: 'flex flex-col items-center',
+        title: 'text-[clamp(2.75rem,6.4vw,5rem)] tracking-tighter leading-[1.05]',
+        description: 'mt-5 max-w-xl mx-auto text-base sm:text-lg leading-relaxed text-label',
+        links: 'gap-3'
       }"
-      description="Сначала мастер снимет размеры и отметит выводы воды. По ним дизайнер подготовит план мебели и смету, которые вы согласуете до сборки."
-      :links="[
-        { to: '#request', label: 'Запросить замер', color: 'air-primary' },
-        { to: '#benefits', label: 'Этапы заказа', color: 'air-secondary' }
-      ]"
     >
-      <figure class="project-figure">
-        <img
-          class="w-full"
-          src="/kitchen.webp"
-          width="1440"
-          height="810"
-          alt="Угловая кухня со шпонированными фасадами и каменной столешницей"
+      <template #top>
+        <Motion class="landing-motion" v-bind="staggerMotion(0)">
+          <HeroShaders v-if="reducedMotion !== 'reduce'" class="pointer-events-none absolute top-0 inset-x-0 opacity-15 h-full" />
+        </Motion>
+
+        <GradientGlow class="top-0 w-2/3 h-1/2" />
+      </template>
+
+      <template #headline>
+        <Motion class="landing-motion" v-bind="enterMotion(0.2)">
+          <B24Badge
+            color="air-secondary"
+            :label="page.hero.headline"
+            class="rounded-full px-3 py-1.5 gap-1.5 bg-white/5 backdrop-blur-sm"
+          >
+            <template #leading>
+              <B24Chip
+                color="air-primary"
+                inset
+                standalone
+                :b24ui="{ base: 'animate-pulse ring-0' }"
+              />
+            </template>
+          </B24Badge>
+        </Motion>
+      </template>
+
+      <template #title>
+        <Motion
+          as="span"
+          v-bind="enterMotion(0.35)"
+          class="landing-motion inline-block"
         >
-        <figcaption>
-          <strong>Проект «Линия»</strong><span>Шпон дуба · угловая кухня 3,2 × 2,1 м</span>
-        </figcaption>
-      </figure>
+          {{ heroTitle.primary }}
+          <br v-if="heroTitle.secondary">
+          <span
+            v-if="heroTitle.secondary"
+            class="landing-title-accent animate-shimmer bg-size-[200%_auto] bg-clip-text text-transparent"
+          >
+            {{ heroTitle.secondary }}
+          </span>
+        </Motion>
+      </template>
+
+      <template #description>
+        <Motion
+          as="span"
+          v-bind="enterMotion(0.5)"
+          class="landing-motion inline-block"
+        >
+          {{ page.description }}
+        </Motion>
+      </template>
+
+      <template #links>
+        <Motion
+          class="landing-motion flex flex-wrap justify-center gap-3 sm:gap-6"
+          v-bind="enterMotion(0.65)"
+        >
+          <B24Button
+            v-for="(link, index) in page.hero.links"
+            :key="link.label"
+            v-bind="link"
+            :color="index === 0 ? 'air-primary' : 'air-secondary'"
+            size="xl"
+          />
+        </Motion>
+      </template>
+
+      <Motion
+        v-bind="enterMotion(0.85)"
+        class="landing-motion max-w-2xl mx-auto w-full text-left"
+      >
+        <HeroTerminal :lines="page.terminal.lines" />
+      </Motion>
+
+      <Motion
+        class="landing-motion max-w-lg mx-auto w-full"
+        v-bind="scrollMotion(0.95)"
+      >
+        <B24PageLogos
+          :title="page.logos.title"
+          :b24ui="{
+            title: 'font-mono uppercase text-xs tracking-[0.12em] text-description',
+            logos: 'flex flex-wrap justify-center gap-x-6 gap-y-2'
+          }"
+        >
+          <span v-for="(label, index) in page.logos.items" :key="label" class="flex items-center gap-1.5 text-sm text-description">
+            <B24Icon :name="logoIcons[index]!" class="size-5" aria-hidden="true" />
+            {{ label }}
+          </span>
+        </B24PageLogos>
+      </Motion>
     </B24PageHero>
+
+    <!-- Features -->
     <B24PageSection
-      id="project"
-      tabindex="-1"
-      title="Проект кухни · Линия"
-      description="Три решения, которые мастер и заказчик зафиксировали до запуска в производство."
+      id="features"
+      :b24ui="{
+        root: 'py-24 sm:py-32 scroll-mt-(--ui-header-height)',
+        container: 'max-w-5xl',
+        headline: 'font-mono font-medium text-xs text-(--ui-color-accent-main-primary) uppercase tracking-[0.12em] text-center',
+        title: 'max-w-lg mx-auto text-[clamp(2rem,4vw,3rem)] tracking-tight leading-tight',
+        description: 'max-w-md mx-auto text-description'
+      }"
     >
-      <B24PageGrid>
-        <B24PageCard
-          title="Угловая планировка"
-          description="Мойка и варочная панель размещены на соседних стенах. Угол оставляет свободное место для подготовки продуктов."
-        />
-        <B24PageCard
-          title="Шпон дуба"
-          description="Фасады согласованы по образцу при освещении кухни. Рабочая поверхность — каменная столешница."
-        />
-        <B24PageCard
-          title="3,2 × 2,1 м"
-          description="После чистовой отделки мастер сверяет длину стен, положение розеток и выводов воды."
-        />
-      </B24PageGrid>
-    </B24PageSection>
-    <B24PageSection
-      id="benefits"
-      class="studio-band"
-      headline="От замера до приёмки"
-      title="Этапы заказа"
-      orientation="horizontal"
-    >
-      <ol class="process-list">
-        <li v-for="(benefit, index) in benefits" :key="benefit.title">
-          <span aria-hidden="true">{{ index + 1 }}</span>
-          <div>
-            <h3>{{ benefit.title }}</h3>
-            <p>{{ benefit.description }}</p>
-          </div>
-        </li>
-      </ol>
-    </B24PageSection>
-    <B24PageCTA
-      id="request"
-      tabindex="-1"
-      title="Заявка на замер"
-      description="Оставьте тестовый адрес, чтобы проверить оформление заявки."
-      ><template #body>
-        <form class="grid justify-items-start gap-3" @submit.prevent="submitRequest">
-          <label class="grid gap-1">
-            Email для подтверждения (демо)
-            <B24Input
-              v-model="email"
-              type="email"
-              required
-              @focus.once="trackAction('form_start')"
-              @update:model-value="sent = false"
+      <template #headline>
+        <Motion
+          as="span"
+          v-bind="scrollMotion()"
+          class="landing-motion inline-block"
+        >
+          {{ page.features.headline }}
+        </Motion>
+      </template>
+
+      <template #title>
+        <Motion
+          as="span"
+          v-bind="scrollMotion(0.1)"
+          class="landing-motion inline-block"
+        >
+          {{ page.features.title }}
+        </Motion>
+      </template>
+
+      <template #description>
+        <Motion
+          as="span"
+          v-bind="scrollMotion(0.2)"
+          class="landing-motion inline-block"
+        >
+          {{ page.features.description }}
+        </Motion>
+      </template>
+
+      <div class="rounded-2xl border border-(--ui-color-divider-default) bg-(--ui-color-bg-content-primary) overflow-hidden">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px">
+          <Motion
+v-for="(feature, index) in page.features.items"
+            :key="feature.title"
+            class="landing-motion"
+            v-bind="staggerMotion(index)"
+          >
+            <B24PageCard
+              :icon="featureIcons[feature.icon as keyof typeof featureIcons]"
+              :title="feature.title"
+              :description="feature.description"
+              class="rounded-none duration-300"
+              :to="feature.to"
+              :b24ui="{
+                leading: 'mb-5 flex size-9 justify-center rounded-lg bg-sky-500/10',
+                title: 'text-sm tracking-tight',
+                description: 'text-sm leading-relaxed sm:line-clamp-2 lg:line-clamp-3 text-description'
+              }"
             />
-          </label>
-          <B24Button type="submit" color="air-primary" label="Отправить заявку" />
-          <p v-if="sent" role="status">Демо-заявка на замер принята локально. Письмо не отправляется.</p>
-        </form>
-      </template></B24PageCTA
+          </Motion>
+        </div>
+      </div>
+    </B24PageSection>
+
+    <!-- Metrics -->
+    <B24PageSection
+      id="metrics"
+      :b24ui="{
+        root: 'py-24 sm:py-32 scroll-mt-(--ui-header-height)',
+        container: 'max-w-5xl',
+        headline: 'font-mono font-medium text-xs text-(--ui-color-accent-main-primary) uppercase tracking-[0.12em] text-center',
+        title: 'max-w-lg mx-auto text-[clamp(2rem,4vw,3rem)] tracking-tight leading-tight',
+        description: 'max-w-md mx-auto text-description'
+      }"
     >
-  </main>
+      <template #headline>
+        <Motion
+          as="span"
+          v-bind="scrollMotion()"
+          class="landing-motion inline-block"
+        >
+          {{ page.metrics.headline }}
+        </Motion>
+      </template>
+
+      <template #title>
+        <Motion
+          as="span"
+          v-bind="scrollMotion(0.1)"
+          class="landing-motion inline-block"
+        >
+          {{ page.metrics.title }}
+        </Motion>
+      </template>
+
+      <template #description>
+        <Motion
+          as="span"
+          v-bind="scrollMotion(0.2)"
+          class="landing-motion inline-block"
+        >
+          {{ page.metrics.description }}
+        </Motion>
+      </template>
+
+      <div class="rounded-2xl border border-(--ui-color-divider-default) bg-(--ui-color-bg-content-primary) overflow-hidden">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-px">
+          <Motion
+v-for="(metric, index) in page.metrics.items"
+            :key="metric.label"
+            class="landing-motion"
+            v-bind="staggerMotion(index)"
+          >
+            <B24PageCard
+              :title="metric.value"
+              :description="metric.label"
+              class="rounded-none duration-300"
+              :b24ui="{
+                root: 'text-center',
+                wrapper: 'items-center',
+                title: 'text-[2.25rem] font-bold tracking-tight leading-none ' + metric.class,
+                description: 'font-mono text-xs uppercase tracking-[0.06em] text-description mt-3'
+              }"
+            />
+          </Motion>
+        </div>
+      </div>
+    </B24PageSection>
+
+    <!-- CTA -->
+    <B24PageCTA
+      variant="plain"
+      :b24ui="{
+        root: 'py-24 sm:py-32',
+        container: 'max-w-3xl text-center',
+        title: 'text-[clamp(2rem,4vw,3rem)] tracking-tighter whitespace-pre-line',
+        description: 'mx-auto max-w-sm leading-relaxed text-description'
+      }"
+    >
+      <template #top>
+        <GradientGlow class="bottom-0 w-2/3 h-1/2" />
+      </template>
+
+      <template #title>
+        <Motion
+          as="span"
+          v-bind="scrollMotion()"
+          class="landing-motion inline-block"
+        >
+          {{ page.cta.title }}
+        </Motion>
+      </template>
+
+      <template #description>
+        <Motion
+          as="span"
+          v-bind="scrollMotion(0.1)"
+          class="landing-motion inline-block"
+        >
+          {{ page.cta.description }}
+        </Motion>
+      </template>
+
+      <template #links>
+        <Motion
+          class="landing-motion flex flex-col items-center justify-center gap-6"
+          v-bind="scrollMotion(0.2)"
+        >
+          <B24Button
+            v-for="link in page.cta.links"
+            :key="link.label"
+            color="air-primary"
+            v-bind="link"
+            size="xl"
+          />
+
+          <B24Button
+            :label="page.cta.command"
+            color="air-secondary"
+            :aria-label="copied ? 'Скопировано' : 'Скопировать команду'"
+            class="max-w-full font-mono font-light text-label gap-4"
+            :b24ui="{ labelInner: 'whitespace-normal break-all text-left' }"
+            size="xl"
+            @click="copy(page.cta.command)"
+          >
+            <template #trailing>
+              <B24Icon :name="copied ? 'i-bx24-outline-check-m' : 'i-bx24-outline-copy'" class="size-5" aria-hidden="true" />
+            </template>
+          </B24Button>
+        </Motion>
+      </template>
+    </B24PageCTA>
+  </div>
 </template>
