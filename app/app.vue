@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { ru } from '@bxshefby/b24ui-nuxt/locale'
 const route = useRoute()
-const pagePath = computed(() => route.name === 'offers' ? '/offers' : route.path.replace(/\/$/, '') || '/')
+const pagePath = computed(() =>
+  route.name === 'offers' ? '/offers' : route.path.replace(/\/$/, '') || '/'
+)
 const canonical = computed(() => new URL(pagePath.value, 'https://landing.templates.bx-shef.by').href)
 useHead(() => ({ link: [{ rel: 'canonical', href: canonical.value }] }))
 useSeoMeta({ ogUrl: () => canonical.value })
@@ -14,8 +16,33 @@ watch(
   }
 )
 const currentHash = ref('')
+let frame = 0
+const sectionIds = computed(() =>
+  pagePath.value === '/offers'
+    ? ['prices', 'selection', 'conditions', 'request']
+    : ['preview', 'project', 'benefits', 'dimensions', 'request']
+)
+function syncSection() {
+  frame = 0
+  const marker = Math.min(200, window.innerHeight / 3)
+  const active = sectionIds.value.findLast((id) => {
+    const section = document.getElementById(id)
+    return section && section.getBoundingClientRect().top <= marker
+  })
+  currentHash.value = active ? '#' + active : ''
+}
+function onScroll() {
+  if (!frame) frame = window.requestAnimationFrame(syncSection)
+}
 onMounted(() => {
   currentHash.value = window.location.hash
+  window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('resize', onScroll)
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onScroll)
+  window.removeEventListener('resize', onScroll)
+  window.cancelAnimationFrame(frame)
 })
 watch(
   () => route.fullPath,
@@ -23,7 +50,6 @@ watch(
     currentHash.value = route.hash
   }
 )
-
 function sectionLink(label: string, hash: string) {
   return {
     label,
@@ -42,8 +68,9 @@ const links = computed(() =>
       ]
     : [
         { label: 'Акция на монтаж', to: '/offers' },
-        sectionLink('Проект', '#project'),
+        sectionLink('Проект', '#preview'),
         sectionLink('Этапы', '#benefits'),
+        sectionLink('Размеры', '#dimensions'),
         sectionLink('Запросить замер', '#request')
       ]
 )
