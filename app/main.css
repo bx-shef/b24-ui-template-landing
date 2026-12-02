@@ -134,3 +134,24 @@
 .studio-resources span {
   font-weight: 650;
 }
+
+@theme {
+  --animate-shimmer: shimmer 8s ease-in-out infinite alternate;
+  @keyframes shimmer {
+    from { background-position: 0% center; }
+    to { background-position: 200% center; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-page .animate-shimmer, .landing-page .animate-pulse { animation: none; }
+}
+.landing-page [id] { scroll-margin-top: 5rem; }
+
+/* A static rendering of the dot field for browsers without WebGPU. */
+.shader-fallback {
+  background: radial-gradient(ellipse, var(--color-sky-500) 1px, transparent 1.5px) 0 0 / 8px 8px;
+  mask-image: radial-gradient(ellipse at 50% 28%, black, transparent 65%);
+}
+.dark .landing-page {
+  background-color: #0c1016;
+}

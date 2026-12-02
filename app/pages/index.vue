@@ -1,245 +1,365 @@
 <script setup lang="ts">
-const benefits = [
-  { title: 'Замер', description: 'Мастер фиксирует размеры, розетки и положение выводов.' },
-  { title: 'Проект', description: 'Дизайнер согласует эскиз, материалы и смету.' },
-  { title: 'Монтаж', description: 'Бригада собирает кухню и передаёт акт приёмки.' }
-]
-const planOptions = [
-  { label: 'Угловая', value: 'corner' },
-  { label: 'Прямая', value: 'straight' }
-]
-const plan = ref('corner')
-const wall = ref(320)
-const side = ref(210)
-const material = ref('Шпон дуба')
-const materials = ['Шпон дуба', 'Крашеный МДФ']
-const validSize = (value: number) => Number.isInteger(value) && value >= 100 && value <= 600
-const valid = computed(
-  () => validSize(wall.value) && (plan.value === 'straight' || validSize(side.value))
-)
-const dimensions = computed(() =>
-  plan.value === 'corner' ? wall.value + ' × ' + side.value + ' см' : wall.value + ' см'
-)
-const layout = computed(() => (plan.value === 'corner' ? 'Угловая' : 'Прямая'))
-const specification = computed(() =>
-  [layout.value + ' кухня', dimensions.value, material.value].join(' · ')
-)
-const copyStatus = ref('')
-const receipt = ref('')
-watch(specification, () => {
-  copyStatus.value = ''
-  receipt.value = ''
-  sent.value = false
-})
-async function copySpecification() {
-  if (!valid.value) return
-  try {
-    await navigator.clipboard.writeText(specification.value)
-    copyStatus.value = 'Спецификация скопирована.'
-  } catch {
-    copyStatus.value = specification.value
-  }
-}
-const title = 'Кухни на заказ в Минске · Форма дерева'
-const description =
-  'Замер, проект и монтаж кухни в Минске. Посмотрите угловую кухню «Линия» и выберите работы для своего помещения.'
+import { Motion } from 'motion-v'
+import { useClipboard, usePreferredReducedMotion } from '@vueuse/core'
+import CalendarIcon from '@bitrix24/b24icons-vue/outline/CalendarIcon'
+import KanbanIcon from '@bitrix24/b24icons-vue/outline/KanbanIcon'
+import BoxIcon from '@bitrix24/b24icons-vue/outline/BoxIcon'
+import CheckListIcon from '@bitrix24/b24icons-vue/outline/CheckListIcon'
+import DeliveryIcon from '@bitrix24/b24icons-vue/outline/DeliveryIcon'
+import CheckMIcon from '@bitrix24/b24icons-vue/outline/CheckMIcon'
+import CopyIcon from '@bitrix24/b24icons-vue/outline/CopyIcon'
+import page from '../../content/index.json'
+
+const featureIcons = { calendar: CalendarIcon, plan: KanbanIcon, box: BoxIcon, document: CheckListIcon, delivery: DeliveryIcon, check: CheckMIcon }
+const logoIcons = [KanbanIcon, CalendarIcon, CheckListIcon, BoxIcon, DeliveryIcon]
+const reducedMotion = usePreferredReducedMotion()
+const { title, description } = page.seo
+
 useSeoMeta({
   title,
-  description,
   ogTitle: title,
-  ogDescription: description,
-  ogImageAlt: 'Проект кухни «Линия» в дубовом шпоне'
+  description,
+  ogDescription: description
 })
-useHead({
-  script: [
-    {
-      type: 'application/ld+json',
-      textContent: JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'WebPage',
-        name: title,
-        description,
-        url: 'https://landing.templates.bx-shef.by/',
-        about: { '@type': 'Service', name: 'Демонстрационный проект кухни', areaServed: 'Минск' }
-      })
-    }
-  ]
+
+const heroTitle = computed(() => {
+  const [primary = '', ...secondaryParts] = page.title.split('\n')
+
+  return {
+    primary,
+    secondary: secondaryParts.join(' ').trim()
+  }
 })
-const email = ref('')
-const sent = ref(false)
-function submitRequest() {
-  if (sent.value || !valid.value) return
-  receipt.value = specification.value
-  sent.value = true
-  trackAction('demo_measure_request')
+
+function enterMotion(delay: number = 0) {
+  if (reducedMotion.value === 'reduce') return {}
+  return {
+    initial: { opacity: 0, y: 16 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.6, delay }
+  }
 }
+
+function scrollMotion(delay: number = 0) {
+  if (reducedMotion.value === 'reduce') return {}
+  return {
+    initial: { opacity: 0, y: 16 },
+    whileInView: { opacity: 1, y: 0 },
+    inViewOptions: { once: true, amount: 1 },
+    transition: { duration: 0.6, delay }
+  }
+}
+
+function staggerMotion(index: number = 0) {
+  if (reducedMotion.value === 'reduce') return {}
+  return {
+    initial: { opacity: 0 },
+    whileInView: { opacity: 1 },
+    inViewOptions: { once: true, amount: 1 },
+    transition: { duration: 0.6, delay: index * 0.08 }
+  }
+}
+
+const { copy, copied } = useClipboard()
 </script>
 
 <template>
-  <main>
+  <div class="landing-page">
+    <!-- Hero -->
     <B24PageHero
-      class="studio-hero"
-      orientation="vertical"
-      headline="Столярная студия · Минск"
-      title="Кухня по вашим размерам"
       :b24ui="{
-        container: 'py-10 sm:py-16 lg:py-20 gap-8 lg:gap-12',
-        title: 'text-5xl sm:text-7xl tracking-tight',
-        description: 'max-w-xl'
+        root: 'pb-24 sm:pb-32',
+        container: 'relative z-10 lg:py-32',
+        wrapper: 'flex flex-col items-center',
+        title: 'text-[clamp(2.75rem,6.4vw,5rem)] tracking-tighter leading-[1.05]',
+        description: 'mt-5 max-w-xl mx-auto text-base sm:text-lg leading-relaxed text-label',
+        links: 'gap-3'
       }"
-      description="Сначала мастер снимет размеры и отметит выводы воды. По ним дизайнер подготовит план мебели и смету, которые вы согласуете до сборки."
-      :links="[
-        { to: '#request', label: 'Запросить замер', color: 'air-primary' },
-        { to: '#benefits', label: 'Этапы заказа', color: 'air-secondary' }
-      ]"
     >
-      <B24Card id="preview" class="design-preview scroll-mt-20">
-        <div class="preview-grid">
-          <figure class="project-figure">
-            <img
-              class="w-full"
-              src="/kitchen.webp"
-              width="1440"
-              height="810"
-              fetchpriority="high"
-              alt="Базовый проект «Линия»: угловая кухня в шпоне дуба"
-            >
-            <figcaption>Базовый проект «Линия» · Минск</figcaption>
-          </figure>
-          <div class="project-controls">
-            <h2 class="text-2xl font-bold">Паспорт вашей кухни</h2>
-            <B24Tabs
-              v-model="plan"
-              :items="planOptions"
-              :content="false"
-              aria-label="Планировка кухни"
-            />
-            <div class="grid gap-3 sm:grid-cols-2">
-              <B24FormField label="Основная стена, см"
-                ><B24Input v-model.number="wall" type="number" min="100" max="600" step="1"
-              /></B24FormField>
-              <B24FormField v-if="plan === 'corner'" label="Боковая стена, см"
-                ><B24Input v-model.number="side" type="number" min="100" max="600" step="1"
-              /></B24FormField>
-            </div>
-            <B24FormField label="Фасады"
-              ><B24Select v-model="material" :items="materials" class="w-full"
-            /></B24FormField>
-            <p v-if="valid" class="font-semibold" aria-live="polite">{{ specification }}</p>
-            <p v-else role="alert">Введите длину каждой стены целым числом от 100 до 600 см.</p>
-            <B24Button to="#request" label="Передать на замер" color="air-primary" :disabled="!valid" />
-          </div>
-        </div>
-      </B24Card>
-      <nav aria-label="Инструменты студии в Битрикс24" class="studio-resources">
-        <span>Работа студии в Битрикс24</span>
-        <B24Link to="https://www.bitrix24.ru/features/crm/sites/">Сайт и заявка</B24Link>
-        <B24Link to="https://www.bitrix24.ru/features/company/calendar/">Календарь замеров</B24Link>
-        <B24Link to="https://www.bitrix24.ru/features/tasks/flow/">Задачи производства</B24Link>
-      </nav>
-    </B24PageHero>
-    <B24PageSection
-      id="project"
-      tabindex="-1"
-      title="Проект кухни · Линия"
-      description="В паспорте собраны параметры для первого разговора с мастером. На замере команда уточнит детали проекта."
-    >
-      <B24PageGrid>
-        <B24PageCard
-          :title="layout + ' планировка'"
-          description="Сверим свободный проход и открывание дверец, затем расставим мойку, варочную панель и холодильник."
-        />
-        <B24PageCard
-          :title="material"
-          description="Привезём образцы покрытия. Проверьте их рядом с полом и столешницей при дневном и вечернем свете."
-        />
-        <B24PageCard
-          :title="valid ? dimensions : 'Размеры стен'"
-          description="После чистовой отделки мастер сверяет длину стен, положение розеток и выводов воды."
-        />
-        <B24PageCard
-          title="Хранение"
-          description="Выберите удобное место для посуды, запасов и бытовой химии. Уточним высоту полок под вашу технику."
-        />
-        <B24PageCard
-          title="Встроенная техника"
-          description="Сверим размеры ниш с паспортами приборов и покажем точки подключения на плане."
-        />
-        <B24PageCard
-          title="Монтаж"
-          description="Состав работ и пример цен в BYN доступны в отдельном предложении студии."
-          to="/offers"
-        />
-      </B24PageGrid>
-    </B24PageSection>
-    <B24PageSection
-      id="benefits"
-      class="studio-band"
-      headline="От замера до приёмки"
-      title="Этапы заказа"
-      orientation="horizontal"
-    >
-      <ol class="process-list">
-        <li v-for="(benefit, index) in benefits" :key="benefit.title">
-          <span aria-hidden="true">{{ index + 1 }}</span>
-          <div>
-            <h3>{{ benefit.title }}</h3>
-            <p>{{ benefit.description }}</p>
-          </div>
-        </li>
-      </ol>
-    </B24PageSection>
-    <B24PageSection
-      id="dimensions"
-      class="scroll-mt-20"
-      title="Проект в цифрах"
-      description="Размеры меняются вместе с паспортом кухни. Мастер перепроверит их на замере."
-    >
-      <B24PageGrid class="sm:grid-cols-3">
-        <B24PageCard :title="valid ? wall + ' см' : '—'" description="Длина основной стены" />
-        <B24PageCard
-          :title="valid ? (plan === 'corner' ? side + ' см' : '0 см') : '—'"
-          description="Длина боковой стены"
-        />
-        <B24PageCard
-          :title="valid ? Number(wall) + (plan === 'corner' ? Number(side) : 0) + ' см' : '—'"
-          description="Суммарная длина стен вдоль кухни"
-        />
-      </B24PageGrid>
-    </B24PageSection>
-    <B24PageCTA
-      id="request"
-      tabindex="-1"
-      title="Заявка на замер"
-      description="Оставьте тестовый адрес, чтобы проверить оформление заявки."
-      ><template #body>
-        <form class="grid justify-items-start gap-3" @submit.prevent="submitRequest">
-          <p v-if="valid" class="font-semibold">{{ specification }}</p>
-          <p v-else>Укажите корректные размеры в паспорте кухни.</p>
-          <B24Button to="#preview" label="Изменить параметры" color="air-secondary" />
-          <label class="grid gap-1">
-            Email для подтверждения (демо)
-            <B24Input
-              v-model="email"
-              type="email"
-              required
-              @focus.once="trackAction('form_start')"
-              @update:model-value="sent = false"
-            />
-          </label>
-          <B24Button type="submit" color="air-primary" label="Отправить заявку" :disabled="!valid" />
-          <B24Button
-            label="Скопировать спецификацию"
+      <template #top>
+        <Motion v-bind="staggerMotion(0)">
+          <HeroShaders v-if="reducedMotion !== 'reduce'" class="pointer-events-none absolute top-0 inset-x-0 opacity-15 h-full" />
+        </Motion>
+
+        <GradientGlow class="top-0 w-2/3 h-1/2" />
+      </template>
+
+      <template #headline>
+        <Motion v-bind="enterMotion(0.2)">
+          <B24Badge
             color="air-secondary"
-            :disabled="!valid"
-            @click="copySpecification"
+            :label="page.hero.headline"
+            class="rounded-full px-3 py-1.5 gap-1.5 bg-white/5 backdrop-blur-sm"
+          >
+            <template #leading>
+              <B24Chip
+                color="air-primary"
+                inset
+                standalone
+                :b24ui="{ base: 'animate-pulse ring-0' }"
+              />
+            </template>
+          </B24Badge>
+        </Motion>
+      </template>
+
+      <template #title>
+        <Motion
+          as="span"
+          v-bind="enterMotion(0.35)"
+          class="inline-block"
+        >
+          {{ heroTitle.primary }}
+          <br v-if="heroTitle.secondary">
+          <span
+            v-if="heroTitle.secondary"
+            class="animate-shimmer bg-size-[200%_auto] bg-clip-text text-transparent"
+            :style="{
+              backgroundImage: 'linear-gradient(135deg, var(--color-sky-400), var(--color-sky-300), var(--color-sky-200), var(--color-sky-100), var(--color-sky-200), var(--color-sky-300), var(--color-sky-400))',
+              animationDuration: '10s'
+            }"
+          >
+            {{ heroTitle.secondary }}
+          </span>
+        </Motion>
+      </template>
+
+      <template #description>
+        <Motion
+          as="span"
+          v-bind="enterMotion(0.5)"
+          class="inline-block"
+        >
+          {{ page.description }}
+        </Motion>
+      </template>
+
+      <template #links>
+        <Motion
+          class="flex flex-wrap justify-center gap-3 sm:gap-6"
+          v-bind="enterMotion(0.65)"
+        >
+          <B24Button
+            v-for="(link, index) in page.hero.links"
+            :key="link.label"
+            v-bind="link"
+            :color="index === 0 ? 'air-primary' : 'air-secondary'"
+            size="xl"
           />
-          <p v-if="copyStatus" role="status">{{ copyStatus }}</p>
-          <p v-if="sent" role="status">
-            Демо-заявка на замер принята. {{ receipt }}. Данные остались в браузере.
-          </p>
-        </form>
-      </template></B24PageCTA
+        </Motion>
+      </template>
+
+      <Motion
+        v-bind="enterMotion(0.85)"
+        class="max-w-2xl mx-auto w-full text-left"
+      >
+        <HeroTerminal :lines="page.terminal.lines" />
+      </Motion>
+
+      <Motion
+        class="max-w-lg mx-auto w-full"
+        v-bind="scrollMotion(0.95)"
+      >
+        <div class="text-center">
+          <p class="font-mono uppercase text-xs tracking-[0.12em] text-description">{{ page.logos.title }}</p>
+          <ul class="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2">
+            <li v-for="(label, index) in page.logos.items" :key="label" class="flex items-center gap-1.5 text-sm text-description">
+              <component :is="logoIcons[index]" class="size-5" aria-hidden="true" />
+              {{ label }}
+            </li>
+          </ul>
+        </div>
+      </Motion>
+    </B24PageHero>
+
+    <!-- Features -->
+    <B24PageSection
+      id="features"
+      :b24ui="{
+        root: 'py-24 sm:py-32 scroll-mt-(--ui-header-height)',
+        container: 'max-w-5xl',
+        headline: 'font-mono font-medium text-xs text-(--ui-color-accent-main-primary) uppercase tracking-[0.12em] text-center',
+        title: 'max-w-lg mx-auto text-[clamp(2rem,4vw,3rem)] tracking-tight leading-tight',
+        description: 'max-w-md mx-auto text-description'
+      }"
     >
-  </main>
+      <template #headline>
+        <Motion
+          as="span"
+          v-bind="scrollMotion()"
+          class="inline-block"
+        >
+          {{ page.features.headline }}
+        </Motion>
+      </template>
+
+      <template #title>
+        <Motion
+          as="span"
+          v-bind="scrollMotion(0.1)"
+          class="inline-block"
+        >
+          {{ page.features.title }}
+        </Motion>
+      </template>
+
+      <template #description>
+        <Motion
+          as="span"
+          v-bind="scrollMotion(0.2)"
+          class="inline-block"
+        >
+          {{ page.features.description }}
+        </Motion>
+      </template>
+
+      <div class="rounded-2xl border border-(--ui-color-divider-default) bg-(--ui-color-bg-content-primary) overflow-hidden">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px">
+          <Motion
+            v-for="(feature, index) in page.features.items"
+            :key="feature.title"
+            v-bind="staggerMotion(index)"
+          >
+            <B24PageCard
+              :icon="featureIcons[feature.icon as keyof typeof featureIcons]"
+              :title="feature.title"
+              :description="feature.description"
+              class="rounded-none duration-300"
+              :to="feature.to"
+              :b24ui="{
+                leading: 'mb-5 flex size-9 justify-center rounded-lg bg-sky-500/10',
+                title: 'text-sm tracking-tight',
+                description: 'text-sm leading-relaxed sm:line-clamp-2 lg:line-clamp-3 text-description'
+              }"
+            />
+          </Motion>
+        </div>
+      </div>
+    </B24PageSection>
+
+    <!-- Metrics -->
+    <B24PageSection
+      id="metrics"
+      :b24ui="{
+        root: 'py-24 sm:py-32 scroll-mt-(--ui-header-height)',
+        container: 'max-w-5xl',
+        headline: 'font-mono font-medium text-xs text-(--ui-color-accent-main-primary) uppercase tracking-[0.12em] text-center',
+        title: 'max-w-lg mx-auto text-[clamp(2rem,4vw,3rem)] tracking-tight leading-tight',
+        description: 'max-w-md mx-auto text-description'
+      }"
+    >
+      <template #headline>
+        <Motion
+          as="span"
+          v-bind="scrollMotion()"
+          class="inline-block"
+        >
+          {{ page.metrics.headline }}
+        </Motion>
+      </template>
+
+      <template #title>
+        <Motion
+          as="span"
+          v-bind="scrollMotion(0.1)"
+          class="inline-block"
+        >
+          {{ page.metrics.title }}
+        </Motion>
+      </template>
+
+      <template #description>
+        <Motion
+          as="span"
+          v-bind="scrollMotion(0.2)"
+          class="inline-block"
+        >
+          {{ page.metrics.description }}
+        </Motion>
+      </template>
+
+      <div class="rounded-2xl border border-(--ui-color-divider-default) bg-(--ui-color-bg-content-primary) overflow-hidden">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-px">
+          <Motion
+            v-for="(metric, index) in page.metrics.items"
+            :key="metric.label"
+            v-bind="staggerMotion(index)"
+          >
+            <B24PageCard
+              :title="metric.value"
+              :description="metric.label"
+              class="rounded-none duration-300"
+              :b24ui="{
+                root: 'text-center',
+                wrapper: 'items-center',
+                title: 'text-[2.25rem] font-bold tracking-tight leading-none ' + metric.class,
+                description: 'font-mono text-xs uppercase tracking-[0.06em] text-description mt-3'
+              }"
+            />
+          </Motion>
+        </div>
+      </div>
+    </B24PageSection>
+
+    <!-- CTA -->
+    <B24PageCTA
+      variant="plain"
+      :b24ui="{
+        root: 'py-24 sm:py-32',
+        container: 'max-w-3xl text-center',
+        title: 'text-[clamp(2rem,4vw,3rem)] tracking-tighter whitespace-pre-line',
+        description: 'mx-auto max-w-sm leading-relaxed text-description'
+      }"
+    >
+      <template #top>
+        <GradientGlow class="bottom-0 w-2/3 h-1/2" />
+      </template>
+
+      <template #title>
+        <Motion
+          as="span"
+          v-bind="scrollMotion()"
+          class="inline-block"
+        >
+          {{ page.cta.title }}
+        </Motion>
+      </template>
+
+      <template #description>
+        <Motion
+          as="span"
+          v-bind="scrollMotion(0.1)"
+          class="inline-block"
+        >
+          {{ page.cta.description }}
+        </Motion>
+      </template>
+
+      <template #links>
+        <Motion
+          class="flex flex-col items-center justify-center gap-6"
+          v-bind="scrollMotion(0.2)"
+        >
+          <B24Button
+            v-for="link in page.cta.links"
+            :key="link.label"
+            color="air-primary"
+            v-bind="link"
+            size="xl"
+          />
+
+          <B24Button
+            :label="page.cta.command"
+            :trailing-icon="copied ? CheckMIcon : CopyIcon"
+            color="air-secondary"
+            :aria-label="copied ? 'Скопировано' : 'Скопировать спецификацию'"
+            class="font-mono font-light text-label gap-4"
+            size="xl"
+            :b24ui="{ trailingIcon: 'size-5' }"
+            @click="copy(page.cta.command)"
+          />
+        </Motion>
+      </template>
+    </B24PageCTA>
+  </div>
 </template>

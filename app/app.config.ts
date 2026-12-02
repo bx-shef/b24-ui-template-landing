@@ -1,5 +1,5 @@
 export default defineAppConfig({
   colorMode: true,
-  colorModeInitialValue: 'auto',
-  colorModeStorageKey: null
+  colorModeInitialValue: 'dark',
+  colorModeStorageKey: 'landing-color-scheme'
 })
