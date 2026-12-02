@@ -100,7 +100,7 @@ const variants: Record<string, VariantType | ((custom: unknown) => VariantType)>
         to="/"
         class="focus-visible:outline-3 outline-primary/25 rounded-md p-1 -ms-1"
       >
-        <span class="font-bold text-lg whitespace-nowrap">Форма дерева</span>
+        <span class="font-bold text-lg whitespace-nowrap">{{ pagePath === '/' ? 'Пульс' : 'Форма дерева' }}</span>
       </NuxtLink>
 
       <TemplateMenu />
@@ -114,16 +114,16 @@ const variants: Record<string, VariantType | ((custom: unknown) => VariantType)>
     <template #right>
       <B24ColorModeButton />
       <B24Button
-        to="/offers"
-        label="Акция"
+        :to="pagePath === '/' ? '/offers' : '/offers#prices'"
+        :label="pagePath === '/' ? 'Пример акции' : 'Акция'"
         color="air-tertiary"
         class="hidden lg:flex"
       />
       <B24Button
-        label="Собрать проект"
+        :label="pagePath === '/' ? 'Взять шаблон' : 'Собрать проект'"
         color="air-primary"
         class="hidden lg:flex"
-        to="/project#preview"
+        :to="pagePath === '/' ? 'https://github.com/bx-shef/b24-ui-template-landing' : '/project#preview'"
       />
     </template>
 
@@ -184,22 +184,22 @@ const variants: Record<string, VariantType | ((custom: unknown) => VariantType)>
     <template #body>
       <B24NavigationMenu
         :items="links"
-      aria-label="Разделы"
+        aria-label="Разделы"
         orientation="vertical"
         @click="open = false"
       />
 
       <div class="mt-4 flex flex-col gap-2">
         <B24Button
-          to="/offers"
-        label="Акция"
+          :to="pagePath === '/' ? '/offers' : '/offers#prices'"
+          :label="pagePath === '/' ? 'Пример акции' : 'Акция'"
           color="air-tertiary"
           block
         />
         <B24Button
-          label="Собрать проект"
+          :label="pagePath === '/' ? 'Взять шаблон' : 'Собрать проект'"
           block
-          to="/project#preview"
+          :to="pagePath === '/' ? 'https://github.com/bx-shef/b24-ui-template-landing' : '/project#preview'"
         />
       </div>
     </template>

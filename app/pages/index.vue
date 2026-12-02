@@ -207,9 +207,10 @@ const { copy, copied } = useClipboard()
 
       <div class="rounded-2xl border border-(--ui-color-divider-default) bg-(--ui-color-bg-content-primary) overflow-hidden">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px">
-          <Motion class="landing-motion"
-            v-for="(feature, index) in page.features.items"
+          <Motion
+v-for="(feature, index) in page.features.items"
             :key="feature.title"
+            class="landing-motion"
             v-bind="staggerMotion(index)"
           >
             <B24PageCard
@@ -272,9 +273,10 @@ const { copy, copied } = useClipboard()
 
       <div class="rounded-2xl border border-(--ui-color-divider-default) bg-(--ui-color-bg-content-primary) overflow-hidden">
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-px">
-          <Motion class="landing-motion"
-            v-for="(metric, index) in page.metrics.items"
+          <Motion
+v-for="(metric, index) in page.metrics.items"
             :key="metric.label"
+            class="landing-motion"
             v-bind="staggerMotion(index)"
           >
             <B24PageCard
@@ -343,8 +345,9 @@ const { copy, copied } = useClipboard()
           <B24Button
             :label="page.cta.command"
             color="air-secondary"
-            :aria-label="copied ? 'Скопировано' : 'Скопировать спецификацию'"
-            class="font-mono font-light text-label gap-4"
+            :aria-label="copied ? 'Скопировано' : 'Скопировать команду'"
+            class="max-w-full font-mono font-light text-label gap-4"
+            :b24ui="{ labelInner: 'whitespace-normal break-all text-left' }"
             size="xl"
             @click="copy(page.cta.command)"
           >

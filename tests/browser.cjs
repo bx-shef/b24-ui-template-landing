@@ -22,7 +22,20 @@ async function verify(browser, width, colorScheme) {
     }
     await visit('/')
     assert.equal(await page.locator('html').getAttribute('lang'), 'ru')
-    assert.ok(await page.title())
+    assert.match(await page.title(), /Пульс/)
+    assert.match(await page.locator('h1').innerText(), /Сигналы системы/)
+    const theme = page.getByRole('button', { name: /Переключить на (?:тёмную|светлую) тему/ }).first()
+    if (await page.locator('html').evaluate(el => el.classList.contains('dark')) !== (colorScheme === 'dark')) {
+      await theme.focus()
+      await page.keyboard.press('Enter')
+    }
+    await page.waitForFunction(value => document.documentElement.classList.contains(value), colorScheme)
+    await page.getByRole('link', { name: 'Открыть демо', exact: true }).click()
+    await page.waitForURL('**/#features')
+    assert.equal(await page.locator('#features [data-slot=title]').count(), 7)
+    await page.getByRole('button', { name: 'Скопировать команду' }).click()
+    await page.getByRole('button', { name: 'Скопировано' }).waitFor()
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'git clone https://github.com/bx-shef/b24-ui-template-landing.git')
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
     await page.keyboard.press('Tab')
     assert.ok(await page.evaluate(() => document.activeElement !== document.body))

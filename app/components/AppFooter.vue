@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const links = [
-  { label: 'Проект', to: '/project' },
-  { label: 'Акция', to: '/offers' },
+  { label: 'Пример проекта', to: '/project' },
+  { label: 'Пример акции', to: '/offers' },
   { label: 'Библиотека UI', to: 'https://b24-ui.bx-shef.by/' },
   { label: 'GitHub', to: 'https://github.com/bx-shef/b24-ui-template-landing' }
 ]
@@ -16,7 +16,7 @@ const links = [
   >
     <template #left>
       <p class="text-sm text-description">
-        Форма дерева · Битрикс24 UI · © {{ new Date().getFullYear() }}
+        Landing · Битрикс24 UI · © {{ new Date().getFullYear() }}
       </p>
     </template>
 

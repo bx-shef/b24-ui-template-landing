@@ -13,17 +13,15 @@ npm ci
 npm run dev
 ```
 
-Для запуска шаблона обязательных переменных окружения нет. 
+Для запуска достаточно Node.js 24. Портал и ключи доступа не требуются.
 
-Демонстрация столярной студии в Минске: проект угловой кухни «Линия», хронология работ и запись на замер.
-
-[Открыть демо](https://landing.templates.bx-shef.by/) · [Возможность Битрикс24: Сайты и магазины](https://www.bitrix24.ru/features/crm/sites/)
+Главная — русская адаптация продуктовой посадочной Nuxt UI. На примере вымышленного сервиса мониторинга «Пульс» она показывает первый экран с двумя действиями, анимированный терминал, ряд инструментов, шесть возможностей, четыре показателя и завершающий блок с командой клонирования.
 
 ## Что попробовать
 
-На главной показан пример заказа кухни. Семь строк журнала появляются по очереди. Откройте «Возможности» и «Показатели» в шапке, перейдите по карточке в соответствующий раздел проекта или акции. В конце страницы можно скопировать исходную спецификацию. В меню «Шаблоны» собраны все 11 примеров.
+Выберите «Открыть демо» и перейдите из карточки возможности к показателям. В конце страницы скопируйте команду `git clone` и откройте README кнопкой «Открыть инструкцию». В меню «Шаблоны» доступны все 11 публичных демонстраций. Текст, действия и набор показателей находятся в `content/index.json`. Значения в демонстрации иллюстративные.
 
-В [конструкторе проекта](https://landing.templates.bx-shef.by/project#preview) выберите планировку, длину стен и материал фасадов, затем передайте параметры в форму замера. Подтверждение появляется в браузере. Запрос не передаётся в CRM.
+Отдельный [конструктор проекта кухни](https://landing.templates.bx-shef.by/project#preview) показывает пример для мастерской. Выберите планировку, длину стен и материал фасадов, затем передайте параметры в форму замера. Подтверждение появляется в браузере.
 
 ## Акционная посадочная
 
@@ -33,16 +31,7 @@ npm run dev
 
 Композиция адаптирована из [акционной посадочной Битрикс24](https://offers.bitrix24.ru/offers/).
 
-## Запуск
-
-Node.js 24, Nuxt с серверным рендерингом, компоненты Bitrix24 UI. Для демо не нужны токены, портал или персональные данные.
-
-```sh
-npm ci
-npm run dev
-```
-
-Проверка перед публикацией:
+## Проверка и production-сборка
 
 ```sh
 npm run lint
@@ -55,7 +44,9 @@ Production-сервер запускается командой `node .output/se
 
 ## Предпросмотр
 
-![Посадочная студии](screenshots/desktop.png)
+![Посадочная «Пульс»](screenshots/desktop.png)
+
+[Вся страница на компьютере](screenshots/desktop-full.png) · [Вся страница на телефоне](screenshots/mobile-full.png)
 
 [Мобильный экран](screenshots/mobile.png) · [Описание для поисковых ассистентов](https://landing.templates.bx-shef.by/llms.txt)
 
@@ -63,7 +54,7 @@ Production-сервер запускается командой `node .output/se
 
 [Исходный шаблон](https://github.com/nuxt-ui-templates/landing/tree/b2c343cb40085b8eb89aca149397f45ab03561d0)
 
-[Классная комната](https://starter.templates.bx-shef.by/) · [Дело и слово](https://starter-vue.templates.bx-shef.by/) · [Лавка заказов](https://dashboard.templates.bx-shef.by/) · [Контур мебели](https://dashboard-vue.templates.bx-shef.by/) · [Смена](https://docs.templates.bx-shef.by/) · [Маршрут](https://saas.templates.bx-shef.by/) · [Стол сервиса](https://chat.templates.bx-shef.by/) · [Методическая](https://chat-vue.templates.bx-shef.by/) · [Бригада](https://calendar.templates.bx-shef.by/) · [Практика](https://editor.templates.bx-shef.by/)
+[Starter](https://starter.templates.bx-shef.by/) · [Starter vue](https://starter-vue.templates.bx-shef.by/) · [Dashboard](https://dashboard.templates.bx-shef.by/) · [Dashboard vue](https://dashboard-vue.templates.bx-shef.by/) · [Docs](https://docs.templates.bx-shef.by/) · [SaaS](https://saas.templates.bx-shef.by/) · [Chat](https://chat.templates.bx-shef.by/) · [Chat vue](https://chat-vue.templates.bx-shef.by/) · [Calendar](https://calendar.templates.bx-shef.by/) · [Editor](https://editor.templates.bx-shef.by/)
 
 [UI](https://b24-ui.bx-shef.by/) · [JS SDK](https://b24-js-sdk.bx-shef.by/) · [Icons](https://b24-icons.bx-shef.by/)
 
@@ -77,6 +68,4 @@ Production-сервер запускается командой `node .output/se
 
 ## Соответствие исходному шаблону
 
-Из [Nuxt UI Landing](https://github.com/nuxt-ui-templates/landing/tree/b2c343cb40085b8eb89aca149397f45ab03561d0) перенесены композиция страницы, шапка, выпадающий список шаблонов, анимированный терминал, пиксельный шейдер WebGPU, сетки возможностей и показателей, нижний призыв к действию и копирование. Шейдер включается на совместимых устройствах. Настройка сокращённой анимации учитывается. Компоненты страницы поставляются библиотекой Bitrix24 UI, иконки предоставляет пакет Bitrix24 Icons. Названия, действия и данные локализованы для студии в Минске в `content/index.json`. Ряд инструментов использует список и штатные иконки до [выхода B24PageLogos](https://github.com/bx-shef/b24-ui/issues/236).
-
-Отдельные маршруты `/project` и `/offers` сохраняют конструктор кухни и акцию с подбором работ.
+Из закреплённой версии Nuxt UI перенесены шапка, выпадающее меню, анимированный терминал, шейдер WebGPU, сетки возможностей и показателей, финальный призыв к действию и копирование команды. Для оформления используются `B24PageHero`, `B24PageLogos`, `B24PageSection`, `B24PageCard`, `B24PageCTA` и другие компоненты Битрикс24 UI 2.19. Иконки поставляет `@bxshefby/icons-json` 0.5. При сокращённой анимации содержание остаётся видимым, на устройствах без WebGPU используется статический фон. [Исходный шаблон](https://github.com/nuxt-ui-templates/landing/tree/b2c343cb40085b8eb89aca149397f45ab03561d0)

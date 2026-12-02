@@ -48,6 +48,7 @@ useSeoMeta({
   description,
   ogTitle: title,
   ogDescription: description,
+  ogImage: 'https://landing.templates.bx-shef.by/og-project.png',
   ogImageAlt: 'Проект кухни «Линия» в дубовом шпоне'
 })
 useHead({
