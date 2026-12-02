@@ -24,10 +24,10 @@
     { "icon": "check", "title": "Приёмка", "description": "Проверяем фасады, фурнитуру и комплектацию вместе с заказчиком.", "to": "/project#benefits" }
   ] },
   "metrics": { "headline": "Проект в цифрах", "title": "Из чего складывается кухня «Линия»", "description": "Исходные параметры демонстрационного заказа. Откройте проект, чтобы примерить свою планировку.", "items": [
-    { "value": "320 см", "label": "Основная стена", "class": "text-sky-400" },
-    { "value": "210 см", "label": "Боковая стена", "class": "text-teal-400" },
-    { "value": "2", "label": "Варианта фасадов", "class": "text-violet-400" },
-    { "value": "3", "label": "Пакета монтажа", "class": "text-amber-400" }
+    { "value": "320 см", "label": "Основная стена", "class": "text-sky-700 dark:text-sky-400" },
+    { "value": "210 см", "label": "Боковая стена", "class": "text-teal-700 dark:text-teal-400" },
+    { "value": "2", "label": "Варианта фасадов", "class": "text-violet-700 dark:text-violet-400" },
+    { "value": "3", "label": "Пакета монтажа", "class": "text-amber-700 dark:text-amber-400" }
   ] },
   "cta": { "title": "Готовы примерить кухню?", "description": "Задайте размеры и выберите материал. Сохраните параметры в одной спецификации и передайте их в форму замера.", "command": "Угловая кухня · 320 × 210 см · Шпон дуба", "links": [{ "label": "Собрать свой проект", "to": "/project#preview" }] }
 }

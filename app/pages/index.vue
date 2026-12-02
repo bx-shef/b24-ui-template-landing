@@ -106,11 +106,7 @@ const { copy, copied } = useClipboard()
           <br v-if="heroTitle.secondary">
           <span
             v-if="heroTitle.secondary"
-            class="animate-shimmer bg-size-[200%_auto] bg-clip-text text-transparent"
-            :style="{
-              backgroundImage: 'linear-gradient(135deg, var(--color-sky-400), var(--color-sky-300), var(--color-sky-200), var(--color-sky-100), var(--color-sky-200), var(--color-sky-300), var(--color-sky-400))',
-              animationDuration: '10s'
-            }"
+            class="landing-title-accent animate-shimmer bg-size-[200%_auto] bg-clip-text text-transparent"
           >
             {{ heroTitle.secondary }}
           </span>

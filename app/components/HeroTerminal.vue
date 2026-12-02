@@ -18,11 +18,11 @@ const { lines } = defineProps<{
 const segmentStyles: Record<string, string> = {
   'prompt': 'text-description',
   'cmd': 'text-label',
-  'flag': 'text-sky-500',
+  'flag': 'text-sky-700 dark:text-sky-400',
   'dim': 'text-description',
-  'success': 'text-teal-500',
-  'url': 'text-sky-500',
-  'metric-good': 'text-sky-500'
+  'success': 'text-teal-700 dark:text-teal-400',
+  'url': 'text-sky-700 dark:text-sky-400',
+  'metric-good': 'text-sky-700 dark:text-sky-400'
 }
 
 function lineMotion(index: number) {
