@@ -1,4 +1,19 @@
-# Форма дерева · Кухня по вашим размерам
+# Landing · Битрикс24 UI
+
+[![Landing — готовый шаблон приложения](screenshots/readme-cover.webp)](https://landing.templates.bx-shef.by/)
+
+![Nuxt](https://img.shields.io/badge/Nuxt-TypeScript-4B3CD0) ![Node.js](https://img.shields.io/badge/Node.js-24-4B3CD0) [![MIT](https://img.shields.io/badge/license-MIT-4B3CD0)](LICENSE)
+
+[Открыть демо](https://landing.templates.bx-shef.by/) · [Мобильный экран](screenshots/mobile.png) · [Архитектура, MCP, Skills и промпт для адаптации](AGENTS.md) · [Исходный шаблон](https://github.com/nuxt-ui-templates/landing/tree/b2c343cb40085b8eb89aca149397f45ab03561d0)
+
+```sh
+git clone https://github.com/bx-shef/b24-ui-template-landing.git
+cd b24-ui-template-landing
+npm ci
+npm run dev
+```
+
+Для запуска шаблона обязательных переменных окружения нет. 
 
 Демонстрация столярной студии в Минске: проект угловой кухни «Линия», хронология работ и запись на замер.
 
