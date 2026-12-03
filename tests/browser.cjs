@@ -18,6 +18,7 @@ async function verify(browser, width, colorScheme) {
     async function visit(path) {
       const response = await page.goto(base + path)
       assert.equal(response.status(), 200, path)
+      assert.equal(await page.getByRole('main').count(), 1, path)
       await page.waitForFunction(() => {
         const app = document.querySelector('#__nuxt')?.__vue_app__
         return app && !app.config.globalProperties.$nuxt?.isHydrating

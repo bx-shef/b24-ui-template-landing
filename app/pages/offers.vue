@@ -104,7 +104,7 @@ function submitRequest() {
 </script>
 
 <template>
-  <main>
+  <div>
     <B24PageHero
       orientation="horizontal"
       class="offer-hero"
@@ -212,5 +212,5 @@ function submitRequest() {
         </form></template
       >
     </B24PageCTA>
-  </main>
+  </div>
 </template>
