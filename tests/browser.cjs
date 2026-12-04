@@ -12,9 +12,13 @@ async function verify(browser, width, colorScheme) {
     const page = await context.newPage()
     const errors = []
     page.on('pageerror', error => errors.push(error.message))
+    page.on('console', message => {
+      if (message.type() === 'error') errors.push(message.text())
+    })
     async function visit(path) {
       const response = await page.goto(base + path)
       assert.equal(response.status(), 200, path)
+      assert.equal(await page.getByRole('main').count(), 1, path)
       await page.waitForFunction(() => {
         const app = document.querySelector('#__nuxt')?.__vue_app__
         return app && !app.config.globalProperties.$nuxt?.isHydrating
@@ -40,7 +44,11 @@ async function verify(browser, width, colorScheme) {
     await page.keyboard.press('Tab')
     assert.ok(await page.evaluate(() => document.activeElement !== document.body))
     await page.getByRole('button', { name: 'Шаблоны', exact: true }).click()
-    assert.equal(await page.getByRole('menuitem').count(), 11)
+    const current = page.getByRole('menuitemcheckbox', { name: 'Посадочная' })
+    assert.equal(await current.getAttribute('aria-checked'), 'true')
+    assert.equal(await page.getByRole('menuitem').count(), 12)
+    assert.equal(await page.getByRole('menuitem', { name: 'Портфолио · Nuxt UI' }).getAttribute('href'), 'https://portfolio-template.nuxt.dev/')
+    assert.equal(await page.getByRole('menuitem', { name: 'Журнал изменений · Nuxt UI' }).getAttribute('href'), 'https://changelog-template.nuxt.dev/')
     await page.keyboard.press('Escape')
     await visit('/offers?segment=existing#conditions')
     assert.equal(await page.getByRole('tab', { name: 'Уже заказывали' }).getAttribute('aria-selected'), 'true')
@@ -48,6 +56,9 @@ async function verify(browser, width, colorScheme) {
     await page.getByRole('textbox').fill('demo@example.org')
     await page.getByRole('button', { name: 'Отправить заявку' }).click()
     await page.getByRole('status').filter({ hasText: 'Полный монтаж' }).waitFor()
+    await page.getByRole('button', { name: 'Шаблоны', exact: true }).click()
+    await page.getByRole('menuitemcheckbox', { name: 'Посадочная' }).click()
+    await page.waitForURL(base + '/')
     assert.deepEqual(errors, [])
     console.log('PASS', width, colorScheme)
   } finally {

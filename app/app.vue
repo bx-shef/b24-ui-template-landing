@@ -11,7 +11,7 @@ useSeoMeta({ ogUrl: () => canonical.value })
 <template>
   <B24App :locale="ru">
     <AppHeader />
-    <main><NuxtPage /></main>
+    <B24Main><NuxtPage /></B24Main>
     <AppFooter />
   </B24App>
 </template>
