@@ -3,8 +3,6 @@ import { Motion } from 'motion-v'
 import { useClipboard, usePreferredReducedMotion } from '@vueuse/core'
 import page from '../../content/index.json'
 
-const featureIcons = { calendar: 'i-bx24-outline-calendar', plan: 'i-bx24-outline-kanban', box: 'i-bx24-outline-box', document: 'i-bx24-outline-check-list', delivery: 'i-bx24-outline-delivery', check: 'i-bx24-outline-check-m' }
-const logoIcons = ['i-bx24-outline-kanban', 'i-bx24-outline-calendar', 'i-bx24-outline-check-list', 'i-bx24-outline-box', 'i-bx24-outline-delivery']
 const reducedMotion = usePreferredReducedMotion()
 const { title, description } = page.seo
 
@@ -156,9 +154,9 @@ const { copy, copied } = useClipboard()
             logos: 'flex flex-wrap justify-center gap-x-6 gap-y-2'
           }"
         >
-          <span v-for="(label, index) in page.logos.items" :key="label" class="flex items-center gap-1.5 text-sm text-description">
-            <B24Icon :name="logoIcons[index]!" class="size-5" aria-hidden="true" />
-            {{ label }}
+          <span v-for="logo in page.logos.items" :key="logo.label" class="flex items-center gap-1.5 text-sm text-description">
+            <B24Icon :name="logo.icon" class="size-5" aria-hidden="true" />
+            {{ logo.label }}
           </span>
         </B24PageLogos>
       </Motion>
@@ -214,7 +212,7 @@ v-for="(feature, index) in page.features.items"
             v-bind="staggerMotion(index)"
           >
             <B24PageCard
-              :icon="featureIcons[feature.icon as keyof typeof featureIcons]"
+              :icon="feature.icon"
               :title="feature.title"
               :description="feature.description"
               class="rounded-none duration-300"
@@ -352,7 +350,7 @@ v-for="(metric, index) in page.metrics.items"
             @click="copy(page.cta.command)"
           >
             <template #trailing>
-              <B24Icon :name="copied ? 'i-bx24-outline-check-m' : 'i-bx24-outline-copy'" class="size-5" aria-hidden="true" />
+              <B24Icon :name="copied ? 'i-bx24-outline-multichoice-on' : 'i-bx24-outline-copy'" class="size-5" aria-hidden="true" />
             </template>
           </B24Button>
         </Motion>

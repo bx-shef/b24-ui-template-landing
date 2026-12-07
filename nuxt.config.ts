@@ -1,5 +1,22 @@
 export default defineNuxtConfig({
   modules: ['@bxshefby/b24ui-nuxt'],
+  icon: {
+    clientBundle: {
+      icons: [
+        'simple-icons:vercel',
+        'bx24:social-github',
+        'simple-icons:linear',
+        'simple-icons:supabase',
+        'simple-icons:stripe',
+        'bx24:outline-stress',
+        'lucide:radar',
+        'bx24:outline-layers',
+        'lucide:git-commit-horizontal',
+        'bx24:outline-filter-funnel',
+        'lucide:notebook-pen'
+      ]
+    }
+  },
   app: {
     head: {
       htmlAttrs: { lang: 'ru' },
