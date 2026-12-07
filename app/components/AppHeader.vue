@@ -16,7 +16,9 @@ let frame = 0
 const sectionIds = computed(() =>
   pagePath.value === '/offers'
     ? ['prices', 'selection', 'conditions', 'request']
-    : pagePath.value === '/project' ? ['preview', 'benefits', 'dimensions', 'request'] : ['features', 'metrics']
+    : pagePath.value === '/project'
+      ? ['preview', 'benefits', 'dimensions', 'request']
+      : pagePath.value === '/renovation' ? ['calculator', 'comparison', 'request'] : ['features', 'metrics']
 )
 function syncSection() {
   frame = 0
@@ -68,7 +70,21 @@ const links = computed(() =>
         sectionLink('Этапы', '#benefits'),
         sectionLink('Размеры', '#dimensions'),
         sectionLink('Запросить замер', '#request')
+      ] : pagePath.value === '/renovation' ? [
+        sectionLink('Расчёт', '#calculator'),
+        sectionLink('До и после', '#comparison'),
+        sectionLink('Заявка', '#request')
       ] : [sectionLink('Возможности', '#features'), sectionLink('Показатели', '#metrics')]
+)
+const brand = computed(() =>
+  pagePath.value === '/' ? 'Пульс' : pagePath.value === '/renovation' ? 'Светлый метр' : 'Форма дерева'
+)
+const actions = computed(() =>
+  pagePath.value === '/'
+    ? { secondary: { label: 'Пример акции', to: '/offers' }, primary: { label: 'Взять шаблон', to: 'https://github.com/bx-shef/b24-ui-template-landing' } }
+    : pagePath.value === '/renovation'
+      ? { secondary: { label: 'Пример акции', to: '/offers' }, primary: { label: 'Рассчитать', to: '/renovation#calculator' } }
+      : { secondary: { label: 'Акция', to: '/offers#prices' }, primary: { label: 'Собрать проект', to: '/project#preview' } }
 )
 
 const variants: Record<string, VariantType | ((custom: unknown) => VariantType)> = {
@@ -100,7 +116,7 @@ const variants: Record<string, VariantType | ((custom: unknown) => VariantType)>
         to="/"
         class="focus-visible:outline-3 outline-primary/25 rounded-md p-1 -ms-1"
       >
-        <span class="font-bold text-lg whitespace-nowrap">{{ pagePath === '/' ? 'Пульс' : 'Форма дерева' }}</span>
+        <span class="font-bold text-lg whitespace-nowrap">{{ brand }}</span>
       </NuxtLink>
 
       <TemplateMenu />
@@ -114,16 +130,16 @@ const variants: Record<string, VariantType | ((custom: unknown) => VariantType)>
     <template #right>
       <B24ColorModeButton />
       <B24Button
-        :to="pagePath === '/' ? '/offers' : '/offers#prices'"
-        :label="pagePath === '/' ? 'Пример акции' : 'Акция'"
+        :to="actions.secondary.to"
+        :label="actions.secondary.label"
         color="air-tertiary"
         class="hidden lg:flex"
       />
       <B24Button
-        :label="pagePath === '/' ? 'Взять шаблон' : 'Собрать проект'"
+        :label="actions.primary.label"
         color="air-primary"
         class="hidden lg:flex"
-        :to="pagePath === '/' ? 'https://github.com/bx-shef/b24-ui-template-landing' : '/project#preview'"
+        :to="actions.primary.to"
       />
     </template>
 
@@ -191,15 +207,15 @@ const variants: Record<string, VariantType | ((custom: unknown) => VariantType)>
 
       <div class="mt-4 flex flex-col gap-2">
         <B24Button
-          :to="pagePath === '/' ? '/offers' : '/offers#prices'"
-          :label="pagePath === '/' ? 'Пример акции' : 'Акция'"
+          :to="actions.secondary.to"
+          :label="actions.secondary.label"
           color="air-tertiary"
           block
         />
         <B24Button
-          :label="pagePath === '/' ? 'Взять шаблон' : 'Собрать проект'"
+          :label="actions.primary.label"
           block
-          :to="pagePath === '/' ? 'https://github.com/bx-shef/b24-ui-template-landing' : '/project#preview'"
+          :to="actions.primary.to"
         />
       </div>
     </template>
