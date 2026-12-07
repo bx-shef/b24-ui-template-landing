@@ -27,12 +27,10 @@ async function verify(browser, width, colorScheme) {
     await page.route(/https:\/\/api\.(iconify\.design|simplesvg\.com|unisvg\.com)\//, route => route.abort())
     await visit('/')
     for (const name of ['lucide:radar', 'lucide:git-commit-horizontal', 'lucide:notebook-pen', 'simple-icons:vercel', 'simple-icons:linear', 'simple-icons:supabase', 'simple-icons:stripe']) {
-      const className = 'i-' + name.replace(':', '-')
-      const alternate = name.replace(':', '--')
-      await page.waitForFunction(({ className, alternate }) => {
-        const match = document.querySelector('.' + className + ', .i-' + alternate + ', .iconify--' + alternate)
-        return match && (getComputedStyle(match).maskImage !== 'none' || match.querySelector('path') || match.tagName.toLowerCase() === 'svg')
-      }, { className, alternate })
+      await page.waitForFunction(name => {
+        const match = document.getElementsByClassName('i-' + name)[0]
+        return match && getComputedStyle(match).maskImage !== 'none'
+      }, name)
     }
     assert.equal(await page.locator('html').getAttribute('lang'), 'ru')
     assert.match(await page.title(), /Пульс/)
