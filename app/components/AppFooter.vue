@@ -2,6 +2,7 @@
 const links = [
   { label: 'Пример проекта', to: '/project' },
   { label: 'Пример акции', to: '/offers' },
+  { label: 'Пример ремонта', to: '/renovation' },
   { label: 'Библиотека UI', to: 'https://b24-ui.bx-shef.by/' },
   { label: 'GitHub', to: 'https://github.com/bx-shef/b24-ui-template-landing' }
 ]

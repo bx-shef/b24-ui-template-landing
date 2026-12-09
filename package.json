@@ -14,7 +14,7 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "@bxshefby/b24ui-nuxt": "2.20.0",
+    "@bxshefby/b24ui-nuxt": "2.21.1",
     "@bxshefby/icons-json": "0.7.0",
     "@iconify-json/lucide": "1.2.158",
     "@iconify-json/simple-icons": "1.2.103",
@@ -35,9 +35,6 @@
     "@mapbox/node-pre-gyp": {
       "tar": "8.1.0"
     },
-    "readdir-glob": {
-      "minimatch": "11.0.10"
-    },
-    "@bxshefby/icons-json": "$@bxshefby/icons-json"
+    "minimatch": "11.0.10"
   }
 }
