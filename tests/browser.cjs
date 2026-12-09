@@ -32,6 +32,11 @@ async function verify(browser, width, colorScheme) {
         return match && getComputedStyle(match).maskImage !== 'none'
       }, name)
     }
+    const clone = page.getByRole('button', { name: 'Скопировать команду' })
+    const command = clone.locator('..').locator('code')
+    await command.scrollIntoViewIfNeeded()
+    const [textBox, buttonBox] = await Promise.all([command.boundingBox(), clone.boundingBox()])
+    assert.ok(textBox && buttonBox && textBox.x + textBox.width <= buttonBox.x)
     assert.equal(await page.locator('html').getAttribute('lang'), 'ru')
     assert.match(await page.title(), /Пульс/)
     assert.match(await page.locator('h1').innerText(), /Сигналы системы/)
@@ -64,7 +69,7 @@ async function verify(browser, width, colorScheme) {
     await page.getByRole('button', { name: 'Отправить заявку' }).click()
     await page.getByRole('status').filter({ hasText: 'Полный монтаж' }).waitFor()
     await visit('/project')
-    await page.getByRole('radio', { name: 'Прямая' }).check()
+    await page.getByRole('tab', { name: 'Прямая' }).click()
     await page.getByRole('spinbutton').fill('410')
     await page.getByRole('button', { name: 'Скопировать спецификацию' }).click()
     assert.match(await page.evaluate(() => navigator.clipboard.readText()), /Прямая кухня.*410 см/)

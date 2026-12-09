@@ -27,10 +27,10 @@ function onInput(event: Event) {
   <B24FormField
     label="Email для подтверждения"
     name="email"
-    :error="error"
+    :error="error || undefined"
     class="w-full text-start"
     @invalid.capture="onInvalid"
-    @input.capture="onInput"
+    @input="onInput"
   >
     <B24Input
       v-model="email"
