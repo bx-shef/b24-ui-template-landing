@@ -22,7 +22,7 @@ const items = [
       label="Шаблоны"
       size="xs"
       color="air-secondary"
-      use-dropdown
+      trailing-icon="i-bx24-outline-chevron-down-l"
       class="rounded-full"
       :active="open"
       :b24ui="{ trailingIcon: open ? 'rotate-180 transition-transform' : 'transition-transform' }"

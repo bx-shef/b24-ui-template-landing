@@ -1,10 +1,12 @@
 # Landing · Битрикс24 UI
 
+Шаблон посадочной страницы на Nuxt и Битрикс24 UI для разработчиков сайтов продуктов и услуг. В демо есть мониторинг «Пульс», проект кухни, акция на монтаж и ремонт комнаты с калькулятором сметы.
+
 [![Landing — готовый шаблон приложения](screenshots/readme-cover.webp)](https://landing.templates.bx-shef.by/)
 
 ![Nuxt](https://img.shields.io/badge/Nuxt-TypeScript-4B3CD0) ![Node.js](https://img.shields.io/badge/Node.js-24-4B3CD0) [![MIT](https://img.shields.io/badge/license-MIT-4B3CD0)](LICENSE)
 
-[Открыть демо](https://landing.templates.bx-shef.by/) · [Мобильный экран](screenshots/mobile.png) · [Архитектура, MCP, Skills и промпт для адаптации](AGENTS.md) · [Исходный шаблон](https://github.com/nuxt-ui-templates/landing/tree/b2c343cb40085b8eb89aca149397f45ab03561d0)
+[Открыть демо](https://landing.templates.bx-shef.by/) · [Мобильный экран](screenshots/mobile.png) · [Карта проекта](docs/project-map.md) · [Архитектура, MCP, Skills и промпт для адаптации](AGENTS.md) · [Исходный шаблон](https://github.com/nuxt-ui-templates/landing/tree/b2c343cb40085b8eb89aca149397f45ab03561d0)
 
 ```sh
 git clone https://github.com/bx-shef/b24-ui-template-landing.git
@@ -74,4 +76,4 @@ Production-сервер запускается командой `node .output/se
 
 ## Соответствие исходному шаблону
 
-Из закреплённой версии Nuxt UI перенесены шапка, выпадающее меню, анимированный терминал, шейдер WebGPU, сетки возможностей и показателей, финальный призыв к действию и копирование команды. Для оформления используются `B24PageHero`, `B24PageLogos`, `B24PageSection`, `B24PageCard`, `B24PageCTA` и другие компоненты Битрикс24 UI 2.19. Иконки поставляет `@bxshefby/icons-json` 0.5. При сокращённой анимации содержание остаётся видимым, на устройствах без WebGPU используется статический фон. [Исходный шаблон](https://github.com/nuxt-ui-templates/landing/tree/b2c343cb40085b8eb89aca149397f45ab03561d0)
+Из закреплённой версии Nuxt UI перенесены шапка, выпадающее меню, анимированный терминал, шейдер WebGPU, сетки возможностей и показателей, финальный призыв к действию и копирование команды. Для оформления используются `B24PageHero`, `B24PageLogos`, `B24PageSection`, `B24PageCard`, `B24PageCTA` и другие компоненты Битрикс24 UI 2.20. Иконки поставляет `@bxshefby/icons-json` 0.7. При сокращённой анимации содержание остаётся видимым, на устройствах без WebGPU используется статический фон. [Исходный шаблон](https://github.com/nuxt-ui-templates/landing/tree/b2c343cb40085b8eb89aca149397f45ab03561d0)

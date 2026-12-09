@@ -107,13 +107,28 @@
     ]
   },
   "logos": {
-    "title": "Под наблюдением",
+    "title": "Сервисы из примера",
     "items": [
-      "API",
-      "Воркеры",
-      "Очереди",
-      "Хранилища",
-      "Сервисы"
+      {
+        "label": "Vercel",
+        "icon": "i-simple-icons-vercel"
+      },
+      {
+        "label": "GitHub",
+        "icon": "i-bx24-social-github"
+      },
+      {
+        "label": "Linear",
+        "icon": "i-simple-icons-linear"
+      },
+      {
+        "label": "Supabase",
+        "icon": "i-simple-icons-supabase"
+      },
+      {
+        "label": "Stripe",
+        "icon": "i-simple-icons-stripe"
+      }
     ]
   },
   "features": {
@@ -122,37 +137,37 @@
     "description": "Шесть способов исследовать поведение системы. Карточки ведут к показателям демонстрационного набора.",
     "items": [
       {
-        "icon": "calendar",
+        "icon": "i-bx24-outline-stress",
         "title": "Раннее оповещение",
         "description": "Отмечайте отклонение от обычной задержки до того, как клиент заметит проблему.",
         "to": "#metrics"
       },
       {
-        "icon": "plan",
+        "icon": "i-lucide-radar",
         "title": "Карта зависимостей",
         "description": "Проследите путь запроса от входящего API до обработчика и базы.",
         "to": "#metrics"
       },
       {
-        "icon": "box",
+        "icon": "i-bx24-outline-layers",
         "title": "Единая телеметрия",
         "description": "Сопоставляйте журналы, метрики и трассировки по времени и сервису.",
         "to": "#metrics"
       },
       {
-        "icon": "document",
+        "icon": "i-lucide-git-commit-horizontal",
         "title": "Отслеживание релизов",
         "description": "Свяжите скачок задержки с последней версией развёрнутого приложения.",
         "to": "#metrics"
       },
       {
-        "icon": "delivery",
+        "icon": "i-bx24-outline-filter-funnel",
         "title": "Выборка событий",
         "description": "Сохраняйте примеры медленных запросов и отсеивайте повторяющиеся записи.",
         "to": "#metrics"
       },
       {
-        "icon": "check",
+        "icon": "i-lucide-notebook-pen",
         "title": "Разбор инцидента",
         "description": "Передайте команде последовательность событий и выводы в рабочем документе.",
         "to": "#metrics"

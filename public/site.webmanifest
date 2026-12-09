@@ -1,0 +1,14 @@
+{
+  "name": "Landing · Битрикс24 UI",
+  "short_name": "Landing",
+  "lang": "ru",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#10151d",
+  "theme_color": "#10151d",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

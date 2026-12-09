@@ -24,7 +24,19 @@ async function verify(browser, width, colorScheme) {
         return app && !app.config.globalProperties.$nuxt?.isHydrating
       })
     }
+    await page.route(/https:\/\/api\.(iconify\.design|simplesvg\.com|unisvg\.com)\//, route => route.abort())
     await visit('/')
+    for (const name of ['lucide:radar', 'lucide:git-commit-horizontal', 'lucide:notebook-pen', 'simple-icons:vercel', 'simple-icons:linear', 'simple-icons:supabase', 'simple-icons:stripe']) {
+      await page.waitForFunction(name => {
+        const match = document.getElementsByClassName('i-' + name)[0]
+        return match && getComputedStyle(match).maskImage !== 'none'
+      }, name)
+    }
+    const clone = page.getByRole('button', { name: 'Скопировать команду' })
+    const command = clone.locator('..').locator('code')
+    await command.scrollIntoViewIfNeeded()
+    const [textBox, buttonBox] = await Promise.all([command.boundingBox(), clone.boundingBox()])
+    assert.ok(textBox && buttonBox && textBox.x + textBox.width <= buttonBox.x)
     assert.equal(await page.locator('html').getAttribute('lang'), 'ru')
     assert.match(await page.title(), /Пульс/)
     assert.match(await page.locator('h1').innerText(), /Сигналы системы/)
@@ -56,12 +68,26 @@ async function verify(browser, width, colorScheme) {
     await page.getByRole('textbox').fill('demo@example.org')
     await page.getByRole('button', { name: 'Отправить заявку' }).click()
     await page.getByRole('status').filter({ hasText: 'Полный монтаж' }).waitFor()
+    await visit('/project')
+    await page.getByRole('tab', { name: 'Прямая' }).click()
+    await page.getByRole('spinbutton').fill('410')
+    await page.getByRole('button', { name: 'Скопировать спецификацию' }).click()
+    assert.match(await page.evaluate(() => navigator.clipboard.readText()), /Прямая кухня.*410 см/)
+    const submit = page.getByRole('button', { name: 'Отправить заявку' })
+    await submit.click()
+    await page.getByRole('alert').filter({ hasText: 'Введите адрес электронной почты' }).waitFor()
+    await page.getByRole('textbox').fill('user@')
+    await submit.click()
+    await page.getByRole('alert').filter({ hasText: 'Введите адрес в формате' }).waitFor()
+    await page.getByRole('textbox').fill('demo@example.org')
+    await submit.click()
+    await page.getByRole('status').filter({ hasText: /заявка на замер принята.*410 см/ }).waitFor()
     await visit('/renovation')
     assert.match(await page.locator('h1').innerText(), /Ремонт с понятной сметой/)
     await page.getByRole('radio', { name: /Обновить/ }).check()
     await page.getByRole('spinbutton').fill('40')
     await page.getByRole('spinbutton').press('Tab')
-    await page.locator('output').filter({ hasText: /3\s400/ }).waitFor()
+    await page.locator('output').filter({ hasText: /3\s400\s*BYN/ }).waitFor()
     assert.equal(await page.locator('#comparison img').count(), 2)
     await page.getByRole('button', { name: 'Показать после' }).click()
     assert.equal(await page.getByRole('slider', { name: 'Граница сравнения' }).inputValue(), '0')
@@ -80,9 +106,33 @@ async function verify(browser, width, colorScheme) {
   }
 }
 
+async function verifyWidths(browser) {
+  const page = await browser.newPage({ reducedMotion: 'reduce' })
+  try {
+    for (const path of ['/', '/project', '/offers', '/renovation']) {
+      await page.goto(base + path)
+      for (const dark of [false, true]) {
+        const root = page.locator('html')
+        if (await root.evaluate(el => el.classList.contains('dark')) !== dark) {
+          await page.getByRole('button', { name: /Переключить на/ }).first().click()
+        }
+        await page.waitForFunction(value => document.documentElement.classList.contains('dark') === value, dark)
+        for (const width of [320, 360, 390, 430, 767, 768, 1024, 1440]) {
+          await page.setViewportSize({ width, height: 900 })
+          const contentWidth = await root.evaluate(el => el.scrollWidth)
+          assert.ok(contentWidth <= width, path + ' at ' + width + 'px: ' + contentWidth)
+        }
+      }
+    }
+  } finally {
+    await page.close()
+  }
+}
+
 async function run() {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
   try {
+    await verifyWidths(browser)
     for (const width of [390, 1440]) {
       for (const theme of ['light', 'dark']) await verify(browser, width, theme)
     }
