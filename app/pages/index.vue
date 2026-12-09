@@ -352,7 +352,7 @@ v-for="(metric, index) in page.metrics.items"
             @click="copy(page.cta.command)"
           >
             <template #trailing>
-              <B24Icon :name="copied ? 'i-bx24-outline-check-m' : 'i-bx24-outline-copy'" class="size-5" aria-hidden="true" />
+              <B24Icon :name="copied ? 'i-bx24-outline-multichoice-on' : 'i-bx24-outline-copy'" class="size-5" aria-hidden="true" />
             </template>
           </B24Button>
         </Motion>
