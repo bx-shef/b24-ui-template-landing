@@ -59,7 +59,7 @@ function sectionLink(label: string, hash: string) {
 const links = computed(() =>
   pagePath.value === '/offers'
     ? [
-        { label: 'Проекты кухонь', to: '/' },
+        { label: 'Проекты кухонь', to: '/project' },
         sectionLink('Цены', '#prices'),
         sectionLink('Подбор', '#selection'),
         sectionLink('Условия акции', '#conditions')
@@ -133,7 +133,8 @@ const variants: Record<string, VariantType | ((custom: unknown) => VariantType)>
         :to="actions.secondary.to"
         :label="actions.secondary.label"
         color="air-tertiary"
-        class="hidden lg:flex"
+        class="hidden"
+        :class="pagePath === '/project' ? 'xl:flex' : 'lg:flex'"
       />
       <B24Button
         :label="actions.primary.label"

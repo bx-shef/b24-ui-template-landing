@@ -106,9 +106,33 @@ async function verify(browser, width, colorScheme) {
   }
 }
 
+async function verifyWidths(browser) {
+  const page = await browser.newPage({ reducedMotion: 'reduce' })
+  try {
+    for (const path of ['/', '/project', '/offers', '/renovation']) {
+      await page.goto(base + path)
+      for (const dark of [false, true]) {
+        const root = page.locator('html')
+        if (await root.evaluate(el => el.classList.contains('dark')) !== dark) {
+          await page.getByRole('button', { name: /Переключить на/ }).first().click()
+        }
+        await page.waitForFunction(value => document.documentElement.classList.contains('dark') === value, dark)
+        for (const width of [320, 360, 390, 430, 767, 768, 1024, 1440]) {
+          await page.setViewportSize({ width, height: 900 })
+          const contentWidth = await root.evaluate(el => el.scrollWidth)
+          assert.ok(contentWidth <= width, path + ' at ' + width + 'px: ' + contentWidth)
+        }
+      }
+    }
+  } finally {
+    await page.close()
+  }
+}
+
 async function run() {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
   try {
+    await verifyWidths(browser)
     for (const width of [390, 1440]) {
       for (const theme of ['light', 'dark']) await verify(browser, width, theme)
     }
