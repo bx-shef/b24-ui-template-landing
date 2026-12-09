@@ -8,6 +8,7 @@ const description =
 useSeoMeta({
   title,
   description,
+  ogSiteName: 'Форма дерева',
   ogTitle: title,
   ogDescription: description,
   ogImage: 'https://landing.templates.bx-shef.by/og-offers.png',
@@ -174,8 +175,9 @@ function submitRequest() {
       title="Какие работы вам нужны?"
       description="Отметьте самый полный список работ для вашей кухни."
     >
-      <B24RadioGroup v-model="job" :items="jobs" aria-label="Состав работ" />
-      <div aria-live="polite">
+      <div class="mx-auto grid w-full max-w-md gap-4 text-start">
+        <B24RadioGroup v-model="job" :items="jobs" variant="card" aria-label="Состав работ" />
+        <div aria-live="polite">
         <B24PageCard
           v-if="recommended"
           :title="recommended.title"
@@ -187,6 +189,7 @@ function submitRequest() {
             @click="selectPackage(recommended!)"
           />
         </B24PageCard>
+        </div>
       </div>
     </B24PageSection>
 
@@ -201,13 +204,10 @@ function submitRequest() {
       description="Форма работает в деморежиме. Введите тестовый адрес."
     >
       <template #body
-        ><form class="grid gap-4 justify-items-start" @submit.prevent="submitRequest">
+        ><form class="mx-auto grid w-full max-w-md gap-4 text-start" @submit.prevent="submitRequest">
           <p>{{ chosen.title }} · {{ amount(chosen.price) }} BYN</p>
-          <label class="grid gap-1"
-            >Email для подтверждения
-            <B24Input v-model="email" type="email" required @focus.once="trackAction('form_start')"
-          /></label>
-          <B24Button label="Отправить заявку" type="submit" color="air-primary" />
+          <DemoRequestEmail v-model="email" />
+          <B24Button label="Отправить заявку" type="submit" color="air-primary" block size="lg" :disabled="sent" />
           <p v-if="sent" role="status">Демо-заявка на пакет «{{ chosen.title }}» принята в браузере.</p>
         </form></template
       >

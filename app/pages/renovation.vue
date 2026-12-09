@@ -7,10 +7,12 @@ const description =
 useSeoMeta({
   title,
   description,
+  ogSiteName: 'Светлый метр',
   ogTitle: title,
   ogDescription: description,
-  ogImage: 'https://landing.templates.bx-shef.by/og-offers.png',
-  ogImageAlt: 'Демонстрационная посадочная ремонта комнаты'
+  ogImage: 'https://landing.templates.bx-shef.by/og-renovation.png',
+  ogImageAlt: 'Светлый метр — ремонт комнаты в Минске, светлый интерьер после отделки',
+  twitterImage: 'https://landing.templates.bx-shef.by/og-renovation.png'
 })
 useHead({
   script: [
@@ -40,7 +42,7 @@ const selected = computed(() => packages.find(item => item.value === packageId.v
 const validArea = computed(
   () => Number.isInteger(area.value) && area.value >= areaLimits.min && area.value <= areaLimits.max
 )
-const money = new Intl.NumberFormat('ru-BY', { style: 'currency', currency: 'BYN', maximumFractionDigits: 0 })
+const money = new Intl.NumberFormat('ru-BY', { style: 'currency', currency: 'BYN', currencyDisplay: 'code', maximumFractionDigits: 0 })
 const total = computed(() => money.format(selected.value.rate * area.value))
 const summary = computed(() => `«${selected.value.label}», ${area.value} м², ориентир ${total.value}`)
 
@@ -185,20 +187,11 @@ function submitRequest() {
       description="Форма работает в деморежиме. Введите тестовый адрес."
     >
       <template #body>
-        <form class="grid justify-items-start gap-4" @submit.prevent="submitRequest">
+        <form class="mx-auto grid w-full max-w-md gap-4 text-start" @submit.prevent="submitRequest">
           <p v-if="validArea" class="font-semibold">{{ summary }}</p>
           <p v-else>Укажите площадь комнаты в расчёте.</p>
-          <label class="grid gap-1">
-            Email для подтверждения (демо)
-            <B24Input
-              v-model="email"
-              type="email"
-              autocomplete="off"
-              required
-              @focus.once="trackAction('form_start')"
-            />
-          </label>
-          <B24Button type="submit" color="air-primary" label="Отправить тестовую заявку" :disabled="!validArea" />
+          <DemoRequestEmail v-model="email" />
+          <B24Button type="submit" color="air-primary" block size="lg" label="Отправить тестовую заявку" :disabled="!validArea" />
           <p role="status">
             <template v-if="receipt">Тестовая заявка принята. {{ receipt }}. Данные остались в браузере.</template>
           </p>

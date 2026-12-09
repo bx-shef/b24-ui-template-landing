@@ -46,10 +46,12 @@ const description =
 useSeoMeta({
   title,
   description,
+  ogSiteName: 'Форма дерева',
   ogTitle: title,
   ogDescription: description,
   ogImage: 'https://landing.templates.bx-shef.by/og-project.png',
-  ogImageAlt: 'Проект кухни «Линия» в дубовом шпоне'
+  ogImageAlt: 'Форма дерева — проект кухни «Линия» в дубовом шпоне',
+  twitterImage: 'https://landing.templates.bx-shef.by/og-project.png'
 })
 useHead({
   script: [
@@ -68,6 +70,7 @@ useHead({
 })
 const email = ref('')
 const sent = ref(false)
+watch(email, () => { sent.value = false })
 function submitRequest() {
   if (sent.value || !valid.value) return
   receipt.value = specification.value
@@ -86,7 +89,7 @@ function submitRequest() {
       :b24ui="{
         container: 'py-10 sm:py-16 lg:py-20 gap-8 lg:gap-12',
         title: 'text-5xl sm:text-7xl tracking-tight',
-        description: 'max-w-xl'
+        description: 'mx-auto max-w-xl'
       }"
       description="Сначала мастер снимет размеры и отметит выводы воды. По ним дизайнер подготовит план мебели и смету, которые вы согласуете до сборки."
       :links="[
@@ -178,6 +181,7 @@ function submitRequest() {
       class="studio-band"
       headline="От замера до приёмки"
       title="Этапы заказа"
+      :b24ui="{ container: 'lg:items-start' }"
       orientation="horizontal"
     >
       <ol class="process-list">
@@ -214,27 +218,21 @@ function submitRequest() {
       title="Заявка на замер"
       description="Оставьте тестовый адрес, чтобы проверить оформление заявки."
       ><template #body>
-        <form class="grid justify-items-start gap-3" @submit.prevent="submitRequest">
+        <form class="mx-auto grid w-full max-w-md gap-4 text-start" @submit.prevent="submitRequest">
           <p v-if="valid" class="font-semibold">{{ specification }}</p>
           <p v-else>Укажите корректные размеры в паспорте кухни.</p>
-          <B24Button to="#preview" label="Изменить параметры" color="air-secondary" />
-          <label class="grid gap-1">
-            Email для подтверждения (демо)
-            <B24Input
-              v-model="email"
-              type="email"
-              required
-              @focus.once="trackAction('form_start')"
-              @update:model-value="sent = false"
-            />
-          </label>
-          <B24Button type="submit" color="air-primary" label="Отправить заявку" :disabled="!valid" />
+          <DemoRequestEmail v-model="email" />
+          <B24Button type="submit" color="air-primary" label="Отправить заявку" block size="lg" :disabled="!valid || sent" />
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <B24Link to="#preview">Изменить параметры</B24Link>
           <B24Button
             label="Скопировать спецификацию"
-            color="air-secondary"
+            type="button"
+            color="air-tertiary-no-accent"
             :disabled="!valid"
             @click="copySpecification"
           />
+          </div>
           <p v-if="copyStatus" role="status">{{ copyStatus }}</p>
           <p v-if="sent" role="status">
             Демо-заявка на замер принята. {{ receipt }}. Данные остались в браузере.

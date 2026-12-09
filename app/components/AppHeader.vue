@@ -214,6 +214,7 @@ const variants: Record<string, VariantType | ((custom: unknown) => VariantType)>
         />
         <B24Button
           :label="actions.primary.label"
+          color="air-primary"
           block
           :to="actions.primary.to"
         />

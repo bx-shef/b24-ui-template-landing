@@ -8,9 +8,26 @@ const { title, description } = page.seo
 
 useSeoMeta({
   title,
+  ogSiteName: 'Пульс',
   ogTitle: title,
   description,
-  ogDescription: description
+  ogDescription: description,
+  ogImage: 'https://landing.templates.bx-shef.by/og.png',
+  ogImageAlt: 'Пульс — демонстрация мониторинга сервисов',
+  twitterImage: 'https://landing.templates.bx-shef.by/og.png'
+})
+useHead({
+  script: [{
+    type: 'application/ld+json',
+    textContent: JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'Пульс',
+      url: 'https://landing.templates.bx-shef.by/',
+      description,
+      inLanguage: 'ru'
+    })
+  }]
 })
 
 const heroTitle = computed(() => {
@@ -166,8 +183,8 @@ const { copy, copied } = useClipboard()
     <B24PageSection
       id="features"
       :b24ui="{
-        root: 'py-24 sm:py-32 scroll-mt-(--ui-header-height)',
-        container: 'max-w-5xl',
+        root: 'scroll-mt-(--ui-header-height)',
+        container: 'max-w-5xl py-12 sm:py-16 lg:py-20 gap-8 sm:gap-10',
         headline: 'font-mono font-medium text-xs text-(--ui-color-accent-main-primary) uppercase tracking-[0.12em] text-center',
         title: 'max-w-lg mx-auto text-[clamp(2rem,4vw,3rem)] tracking-tight leading-tight',
         description: 'max-w-md mx-auto text-description'
@@ -215,12 +232,12 @@ v-for="(feature, index) in page.features.items"
               :icon="feature.icon"
               :title="feature.title"
               :description="feature.description"
-              class="rounded-none duration-300"
+              class="h-full rounded-none dark:bg-slate-900 duration-300"
               :to="feature.to"
               :b24ui="{
                 leading: 'mb-5 flex size-9 justify-center rounded-lg bg-sky-500/10',
-                title: 'text-sm tracking-tight',
-                description: 'text-sm leading-relaxed sm:line-clamp-2 lg:line-clamp-3 text-description'
+                title: 'text-base tracking-tight',
+                description: 'text-base leading-relaxed text-description'
               }"
             />
           </Motion>
@@ -232,8 +249,8 @@ v-for="(feature, index) in page.features.items"
     <B24PageSection
       id="metrics"
       :b24ui="{
-        root: 'py-24 sm:py-32 scroll-mt-(--ui-header-height)',
-        container: 'max-w-5xl',
+        root: 'scroll-mt-(--ui-header-height)',
+        container: 'max-w-5xl py-12 sm:py-16 lg:py-20 gap-8 sm:gap-10',
         headline: 'font-mono font-medium text-xs text-(--ui-color-accent-main-primary) uppercase tracking-[0.12em] text-center',
         title: 'max-w-lg mx-auto text-[clamp(2rem,4vw,3rem)] tracking-tight leading-tight',
         description: 'max-w-md mx-auto text-description'
@@ -280,12 +297,12 @@ v-for="(metric, index) in page.metrics.items"
             <B24PageCard
               :title="metric.value"
               :description="metric.label"
-              class="rounded-none duration-300"
+              class="h-full rounded-none dark:bg-slate-900 duration-300"
               :b24ui="{
                 root: 'text-center',
                 wrapper: 'items-center',
                 title: 'text-[2.25rem] font-bold tracking-tight leading-none ' + metric.class,
-                description: 'font-mono text-xs uppercase tracking-[0.06em] text-description mt-3'
+                description: 'font-mono text-sm uppercase tracking-[0.06em] text-description mt-3'
               }"
             />
           </Motion>
@@ -297,8 +314,7 @@ v-for="(metric, index) in page.metrics.items"
     <B24PageCTA
       variant="plain"
       :b24ui="{
-        root: 'py-24 sm:py-32',
-        container: 'max-w-3xl text-center',
+        container: 'max-w-3xl py-12 sm:py-16 lg:py-20 text-center',
         title: 'text-[clamp(2rem,4vw,3rem)] tracking-tighter whitespace-pre-line',
         description: 'mx-auto max-w-sm leading-relaxed text-description'
       }"
@@ -329,7 +345,7 @@ v-for="(metric, index) in page.metrics.items"
 
       <template #links>
         <Motion
-          class="landing-motion flex flex-col items-center justify-center gap-6"
+          class="landing-motion flex w-full min-w-0 flex-col items-center justify-center gap-4"
           v-bind="scrollMotion(0.2)"
         >
           <B24Button
@@ -340,19 +356,17 @@ v-for="(metric, index) in page.metrics.items"
             size="xl"
           />
 
-          <B24Button
-            :label="page.cta.command"
-            color="air-secondary"
-            :aria-label="copied ? 'Скопировано' : 'Скопировать команду'"
-            class="max-w-full font-mono font-light text-label gap-4"
-            :b24ui="{ labelInner: 'whitespace-normal break-all text-left' }"
-            size="xl"
-            @click="copy(page.cta.command)"
-          >
-            <template #trailing>
-              <B24Icon :name="copied ? 'i-bx24-outline-multichoice-on' : 'i-bx24-outline-copy'" class="size-5" aria-hidden="true" />
-            </template>
-          </B24Button>
+          <div class="grid w-fit max-w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-lg border border-slate-500 px-3 py-2">
+            <code class="min-w-0 text-start font-mono text-sm leading-relaxed [overflow-wrap:anywhere]">{{ page.cta.command }}</code>
+            <B24Button
+              color="air-secondary"
+              square
+              :icon="copied ? 'i-bx24-outline-multichoice-on' : 'i-bx24-outline-copy'"
+              :aria-label="copied ? 'Скопировано' : 'Скопировать команду'"
+              @click="copy(page.cta.command)"
+            />
+            <span class="sr-only" role="status">{{ copied ? 'Команда скопирована' : '' }}</span>
+          </div>
         </Motion>
       </template>
     </B24PageCTA>
