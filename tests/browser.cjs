@@ -46,6 +46,22 @@ async function verify(browser, width, colorScheme) {
       await page.keyboard.press('Enter')
     }
     await page.waitForFunction(value => document.documentElement.classList.contains(value), colorScheme)
+    if (width === 390) {
+      const toggle = page.getByRole('button', { name: 'Открыть навигацию' })
+      await toggle.focus()
+      await page.keyboard.press('Enter')
+      const drawer = page.getByRole('dialog')
+      await drawer.waitFor()
+      await page.keyboard.press('Escape')
+      await drawer.waitFor({ state: 'detached' })
+      assert.ok(await toggle.evaluate(el => el === document.activeElement))
+      await toggle.click()
+      await drawer.waitFor()
+      await page.setViewportSize({ width: 1440, height: 900 })
+      await drawer.waitFor({ state: 'detached' })
+      await page.getByRole('link', { name: 'Открыть демо', exact: true }).click({ trial: true })
+      await page.setViewportSize({ width, height: 844 })
+    }
     await page.getByRole('link', { name: 'Открыть демо', exact: true }).click()
     await page.waitForURL('**/#features')
     assert.equal(await page.locator('#features [data-slot=title]').count(), 7)
