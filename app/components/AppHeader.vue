@@ -116,13 +116,13 @@ const variants: Record<string, VariantType | ((custom: unknown) => VariantType)>
 </script>
 
 <template>
-  <B24Header v-model:open="open" toggle-side="right">
+  <B24Header v-model:open="open" toggle-side="right" :b24ui="{ left: 'min-w-0', right: 'shrink-0' }">
     <template #left>
       <NuxtLink
         to="/"
-        class="focus-visible:outline-3 outline-primary/25 rounded-md p-1 -ms-1"
+        class="min-w-0 focus-visible:outline-3 outline-primary/25 rounded-md p-1 -ms-1"
       >
-        <span class="font-bold text-lg whitespace-nowrap">{{ brand }}</span>
+        <span class="block font-bold text-lg leading-tight sm:whitespace-nowrap">{{ brand }}</span>
       </NuxtLink>
 
       <TemplateMenu />
