@@ -1,10 +1,16 @@
 <script setup lang="ts">
+import { useMediaQuery } from '@vueuse/core'
 import { motion } from 'motion-v'
 import type { VariantType } from 'motion-v'
 
 const route = useRoute()
 const pagePath = computed(() => route.path.replace(/\/$/, '') || '/')
 const open = ref(false)
+// B24Header switches to desktop navigation at lg (bx-shef/b24-ui#368).
+const desktopNavigation = useMediaQuery('(min-width: 64rem)')
+watch(desktopNavigation, (desktop) => {
+  if (desktop) open.value = false
+})
 watch(
   () => route.fullPath,
   () => {
@@ -110,13 +116,13 @@ const variants: Record<string, VariantType | ((custom: unknown) => VariantType)>
 </script>
 
 <template>
-  <B24Header v-model:open="open" toggle-side="right">
+  <B24Header v-model:open="open" toggle-side="right" :b24ui="{ left: 'min-w-0', right: 'shrink-0' }">
     <template #left>
       <NuxtLink
         to="/"
-        class="focus-visible:outline-3 outline-primary/25 rounded-md p-1 -ms-1"
+        class="min-w-0 focus-visible:outline-3 outline-primary/25 rounded-md p-1 -ms-1"
       >
-        <span class="font-bold text-lg whitespace-nowrap">{{ brand }}</span>
+        <span class="block font-bold text-lg leading-tight sm:whitespace-nowrap">{{ brand }}</span>
       </NuxtLink>
 
       <TemplateMenu />
@@ -128,7 +134,7 @@ const variants: Record<string, VariantType | ((custom: unknown) => VariantType)>
     />
 
     <template #right>
-      <B24ColorModeButton />
+      <B24ColorModeButton class="max-lg:min-h-11 max-lg:min-w-11" />
       <B24Button
         :to="actions.secondary.to"
         :label="actions.secondary.label"
@@ -151,6 +157,7 @@ const variants: Record<string, VariantType | ((custom: unknown) => VariantType)>
         square
         :aria-label="isOpen ? 'Закрыть навигацию' : 'Открыть навигацию'"
         :aria-expanded="isOpen"
+        class="min-h-11 min-w-11"
         :class="b24ui.toggle({ toggleSide: 'right' })"
         @click="toggle"
       >

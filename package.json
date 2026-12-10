@@ -14,8 +14,8 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "@bxshefby/b24ui-nuxt": "2.21.1",
-    "@bxshefby/icons-json": "0.7.0",
+    "@bxshefby/b24ui-nuxt": "2.22.0",
+    "@bxshefby/icons-json": "0.7.1",
     "@iconify-json/lucide": "1.2.158",
     "@iconify-json/simple-icons": "1.2.103",
     "@vueuse/core": "14.4.0",

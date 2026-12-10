@@ -23,7 +23,7 @@ const items = [
       size="xs"
       color="air-secondary"
       trailing-icon="i-bx24-outline-chevron-down-l"
-      class="rounded-full"
+      class="rounded-full max-lg:min-h-11"
       :active="open"
       :b24ui="{ trailingIcon: open ? 'rotate-180 transition-transform' : 'transition-transform' }"
     />
