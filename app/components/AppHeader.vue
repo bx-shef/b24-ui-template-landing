@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useMediaQuery } from '@vueuse/core'
-import { motion } from 'motion-v'
+import { Motion } from 'motion-v'
 import type { VariantType } from 'motion-v'
 
 const route = useRoute()
@@ -171,7 +171,8 @@ const variants: Record<string, VariantType | ((custom: unknown) => VariantType)>
           stroke-linecap="round"
           stroke-linejoin="round"
         >
-          <motion.line
+          <Motion
+            as="line"
             x1="4"
             y1="6"
             x2="20"
@@ -181,7 +182,8 @@ const variants: Record<string, VariantType | ((custom: unknown) => VariantType)>
             :custom="1"
             tabindex="-1"
           />
-          <motion.line
+          <Motion
+            as="line"
             x1="4"
             y1="12"
             x2="20"
@@ -191,7 +193,8 @@ const variants: Record<string, VariantType | ((custom: unknown) => VariantType)>
             :custom="2"
             tabindex="-1"
           />
-          <motion.line
+          <Motion
+            as="line"
             x1="4"
             y1="18"
             x2="20"
