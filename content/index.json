@@ -204,7 +204,7 @@
   "cta": {
     "title": "Запустить свою посадочную?",
     "description": "Скопируйте команду, установите зависимости и замените демонстрационные данные своими.",
-    "command": "git clone https://github.com/bx-shef/b24-ui-template-landing.git",
+    "command": "git clone --branch main https://github.com/bx-shef/b24-ui-template-landing.git",
     "links": [
       {
         "label": "Открыть инструкцию",
