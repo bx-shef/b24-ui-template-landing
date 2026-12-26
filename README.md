@@ -9,7 +9,7 @@
 [Открыть демо](https://landing.templates.bx-shef.by/) · [Мобильный экран](screenshots/mobile.png) · [Карта проекта](docs/project-map.md) · [Архитектура, MCP, Skills и промпт для адаптации](AGENTS.md) · [Исходный шаблон](https://github.com/nuxt-ui-templates/landing/tree/b2c343cb40085b8eb89aca149397f45ab03561d0)
 
 ```sh
-git clone https://github.com/bx-shef/b24-ui-template-landing.git
+git clone --branch main https://github.com/bx-shef/b24-ui-template-landing.git
 cd b24-ui-template-landing
 npm ci
 npm run dev

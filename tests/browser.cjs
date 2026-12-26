@@ -67,7 +67,7 @@ async function verify(browser, width, colorScheme) {
     assert.equal(await page.locator('#features [data-slot=title]').count(), 7)
     await page.getByRole('button', { name: 'Скопировать команду' }).click()
     await page.getByRole('button', { name: 'Скопировано' }).waitFor()
-    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'git clone https://github.com/bx-shef/b24-ui-template-landing.git')
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'git clone --branch main https://github.com/bx-shef/b24-ui-template-landing.git')
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
     await page.keyboard.press('Tab')
     assert.ok(await page.evaluate(() => document.activeElement !== document.body))
