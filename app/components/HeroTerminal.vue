@@ -16,10 +16,10 @@ const { lines } = defineProps<{
 }>()
 
 const segmentStyles: Record<string, string> = {
-  'prompt': 'text-description',
+  'prompt': 'text-(--ui-color-base-1)',
   'cmd': 'text-label',
   'flag': 'text-sky-700 dark:text-sky-400',
-  'dim': 'text-description',
+  'dim': 'text-(--ui-color-base-1)',
   'success': 'text-teal-700 dark:text-teal-400',
   'url': 'text-sky-700 dark:text-sky-400',
   'metric-good': 'text-sky-700 dark:text-sky-400'
@@ -28,8 +28,8 @@ const segmentStyles: Record<string, string> = {
 function lineMotion(index: number) {
   if (reducedMotion.value === 'reduce') return {}
   return {
-    initial: { opacity: 0, x: -4 },
-    animate: { opacity: 1, x: 0 },
+    initial: { x: -4 },
+    animate: { x: 0 },
     transition: { duration: 0.4, delay: 1.4 + index * 0.4 }
   }
 }
