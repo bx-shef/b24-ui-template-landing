@@ -1,6 +1,6 @@
-# Работа с Landing
+[Карта проекта](docs/project-map.md)
 
-[Карта проекта и критерии приёмки](docs/project-map.md)
+# Работа с Landing
 
 Главная страница показывает продукт. Три самостоятельных примера показывают акцию на монтаж (`/offers`), проект кухни (`/project`) и расчёт ремонта (`/renovation`). Оригинал и фиксированная ревизия доступны в [Nuxt UI](https://github.com/nuxt-ui-templates/landing/tree/b2c343cb40085b8eb89aca149397f45ab03561d0).
 

@@ -17,7 +17,7 @@ const links = [
   >
     <template #left>
       <p class="text-sm text-description">
-        Landing · Битрикс24 UI · © {{ new Date().getFullYear() }}
+        Landing · Bitrix24 UI · © {{ new Date().getFullYear() }}
       </p>
     </template>
 
