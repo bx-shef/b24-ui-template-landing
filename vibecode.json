@@ -1,0 +1,8 @@
+{
+  "nitro": {
+    "runtime": "node24",
+    "directory": "vibe-dist",
+    "healthPath": "/api/health",
+    "start": "node server/index.mjs"
+  }
+}
