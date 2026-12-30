@@ -2,6 +2,8 @@
 
 # Landing · Bitrix24 UI
 
+[![Поддерживается деплой в Битрикс24 Вайбкод](https://img.shields.io/badge/%D0%91%D0%B8%D1%82%D1%80%D0%B8%D0%BA%D1%8124-%D0%92%D0%B0%D0%B9%D0%B1%D0%BA%D0%BE%D0%B4-147D93)](docs/VIBECODE.md#github-actions)
+
 Шаблон посадочной страницы на Nuxt и Bitrix24 UI для разработчиков сайтов продуктов и услуг. В демо есть мониторинг «Пульс», проект кухни, акция на монтаж и ремонт комнаты с калькулятором сметы.
 
 [![Landing — готовый шаблон приложения](screenshots/readme-cover.webp)](https://landing.templates.bx-shef.by/)
@@ -60,29 +62,6 @@ Production-сервер запускается командой `node .output/se
 
 [Мобильный экран](screenshots/mobile.png) · [Описание для поисковых ассистентов](https://landing.templates.bx-shef.by/llms.txt)
 
-## Деплой в Битрикс24 Вайбкод
-
-Для шаблона `landing` используйте профиль `catalog`. Добавьте его в корневой `vibecode.json`, сохранив другие профили, и закоммитьте файл. GitHub Action читает конфигурацию из HEAD.
-
-```json
-{
-  "catalog": {
-    "runtime": "node24",
-    "directory": "vibe-dist",
-    "start": "node server/index.mjs",
-    "healthPath": "/"
-  }
-}
-```
-
-На Linux с Node.js 24 выполните `npm ci` и `npm run build`. После сборки запустите [подготовку архива](https://github.com/bx-shef/b24-ui/blob/a16038ebf15ab2c271eec98537de028ca9588b64/deploy/templates/prepare-vibecode.sh) командой `bash scripts/prepare-vibecode.sh`, предварительно сохранив скрипт по этому пути. В корень архива попадает содержимое `vibe-dist`. Из корня архива сервер запускается командой `node server/index.mjs` на порту 3000.
-
-[Скопируйте workflow из Starter](https://github.com/bx-shef/b24-ui-template-starter/blob/343b5c5d4dae949ec00beeef75dd35ca901beb8b/docs/VIBECODE.md#пример-workflow-для-каталога) и включите шаг подготовки после сборки. Сначала проверьте упаковку с выключенным `deploy`. Для отправки в приватное приложение Galaxy укажите VIBE_SERVER_ID и передайте VIBE_API_KEY и полный VIBE_ENV_JSON только защищённому шагу публикации. При обновлении укажите версию снимка в `base`.
-
-После публикации проверьте `/`. Откройте `/offers` напрямую, отправьте тестовую форму и проверьте подтверждение.
-
-[Быстрый старт](https://vibecode.bitrix24.tech/docs/quickstart) · [Deploy API](https://vibecode.bitrix24.tech/docs/infra/deploy/deploy) · [Секреты приложения](https://vibecode.bitrix24.tech/docs/applications/app-secrets)
-
 ## Источники и другие примеры
 
 [Исходный шаблон](https://github.com/nuxt-ui-templates/landing/tree/b2c343cb40085b8eb89aca149397f45ab03561d0)
@@ -102,3 +81,11 @@ Production-сервер запускается командой `node .output/se
 ## Соответствие исходному шаблону
 
 Из закреплённой версии Nuxt UI перенесены шапка, выпадающее меню, анимированный терминал, шейдер WebGPU, сетки возможностей и показателей, финальный призыв к действию и копирование команды. Для оформления используются `B24PageHero`, `B24PageLogos`, `B24PageSection`, `B24PageCard`, `B24PageCTA` и другие компоненты Bitrix24 UI 2.22.0. Иконки поставляет `@bxshefby/icons-json` 0.7.1. При сокращённой анимации содержание остаётся видимым, на устройствах без WebGPU используется статический фон. [Исходный шаблон](https://github.com/nuxt-ui-templates/landing/tree/b2c343cb40085b8eb89aca149397f45ab03561d0)
+
+## Развёртывание
+
+### Битрикс24 Вайбкод
+
+1. [Настройте доступ к серверу](docs/VIBECODE.md#github-actions) один раз.
+2. В GitHub откройте **Actions → Вайбкод → Run workflow** и выберите `main`.
+3. После успешного запуска откройте приложение в кабинете Вайбкода.
